@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Overview: memory cost of heralded entanglement with optical delay lines</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site">
+<p class="title">Memory cost of heralded entanglement with optical delay lines</p>
+<nav aria-label="Pages"><ul>
+<li><a href="index.html" aria-current="page">Overview</a></li>
+<li><a href="storage.html">Storage requirement</a></li>
+<li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="codes.html">Code families</a></li>
+<li><a href="explorer.html">Explorer</a></li>
+<li><a href="memory-wall.html">Memory wall</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</header>
+<main>
+<h1>Overview</h1>
+<p class="status-note">Work in progress. Every value on these pages is taken from our checked results as frozen on 29 December 2026, and each is shown with the conditions under which it holds. Nothing here has been peer reviewed.</p>
+
+<h2>The question</h2>
+<p>Two nodes, Alice and Bob, want to share entangled pairs with an error of at most 1% per pair over fiber links of tens to hundreds of kilometres. Each node stores qubits in matter memories while it waits for classical messages from the other node, and the number of memories a node needs is a main cost of any such link. We ask how many memories each node needs, and how that number depends on the round-trip time, on the loss of the photons, and on the quality of the components.</p>
+<p>In the arrangement we study, a pair source sits at Bob. Alice loads her photon into a memory and heralds it, while Bob's photon waits in an optical delay line. We compare three architectures: one-way codes, in which Alice sends her check outcomes to Bob and nothing comes back; a delay line with confirmation, in which Bob tells Alice which pairs to keep, followed by two-way distillation; and multiplexed architectures, in particular ZALM (Chen et al.), which do not use the source at Bob and in which each node converts and loads its own photon.</p>
+
+<h2>How to read the results</h2>
+<p>Every advantage on these pages rests on at least one projected component, and the large savings are requirements. A projected component is a hardware value that no device in the papers we read has shown. A requirement is a statement of the form: if the delay line loses at most a stated fraction of the photons over the hold, then the result holds. No buildable storage meets the losses that our larger savings assume.</p>
+<p>An example of a requirement: if the delay line loses at most 30% over the hold, then with frequency conversion at 18% and Alice's loading at 0.423, our one-way scheme needs about 100 times fewer memories than multiplexing at 171 km, but only about 1.3 times fewer than the delay line with confirmation and no code. From about 185 km on, the delay line with confirmation needs fewer. <span class="conditions">(Conditions: fiber links, 1% per pair plus a 0.1-point allowance for memory decoherence for every scheme, every scheme sized by the 99th percentile of memories in use at the busier node, memories of at most 10 s, perfect gates and readout, best of 16 hardware settings (the best three use more than one operation at once, and their 10 µs readout is projected), no false heralds or multi-pair emission, conversion noise not included, Bob's loading at efficiency 1 as a requirement, every scheme within the source rate of 7.45e9 pairs per s, which is ZALM's assumed source rate; no 737 nm/telecom pair source has been demonstrated. No buildable storage meets this today.)</span></p>
+<p>An example of a negative result: no architecture we tested delivers pairs with at most 1% error with the demonstrated silicon-vacancy (SiV) gates. With every distillation gate at the 93.7% fidelity of the demonstrated gate, the best pair at every distance is the undistilled one, with 10.8% error at 50 km, and every distillation setting we searched makes it worse. <span class="conditions">(Tested for ZALM and the delay line with confirmation, each with DEJMPS or entanglement pumping, at conversion 0.18 and 1, within the source rate, with projected chained-cell storage and ZALM's assumed source.)</span></p>
+
+<h2>Pages</h2>
+<ul>
+<li><a href="storage.html">Storage requirement</a>: the largest mirror loss per reflection that each requirement allows, as a function of mirror spacing and distance, with the measured mirror losses we have read.</li>
+<li><a href="delay-line.html">Delay line and ZALM</a>: memories as a function of distance for the delay line with confirmation and for ZALM on projected hardware, with the status of each component.</li>
+<li><a href="codes.html">Code families</a>: how nested codes and streams keep their memory small, and what our one-way circuits reach under projected noise.</li>
+<li><a href="explorer.html">Explorer</a>: a note on the interactive explorer of the full result tables, which will be added later.</li>
+<li><a href="memory-wall.html">Memory wall</a>: a first theoretical result, within our model, on how Alice's memory must grow with the round trip for any protocol that delivers more than the one-way rate; the constant is open.</li>
+<li><a href="about.html">About</a>: status and date.</li>
+</ul>
+
+<h2>Terms used on these pages</h2>
+<dl class="terms">
+<dt>One-way</dt>
+<dd>Once the pairs are committed, classical messages go only from Alice to Bob, and every block is kept. With erasures this can only work if the post-commitment loss is below 50%.</dd>
+<dt>Two-way</dt>
+<dd>A node waits for a reply from the other node before it keeps or discards a pair, so each pair is held at least one round trip per round. The 50% limit does not apply.</dd>
+<dt>Confirmation</dt>
+<dd>The delay line with confirmation and no code: when Alice's herald arrives, Bob takes his photon out of the delay line, loads it and tells Alice whether the pair is kept. A lost photon or a failed load is detected and the pair is dropped.</dd>
+<dt>Heralded loading efficiency</dt>
+<dd>The chance that an arriving photon ends up stored in a matter memory and is signalled as stored, detector included. The demonstrated value for SiV is 0.423, with spin-photon fidelity at least 0.944 (Bhaskar et al. 2020).</dd>
+<dt>Post-commitment loss</dt>
+<dd>Loss of Bob's half of a pair after Alice's herald has fixed which pairs enter the code. A one-way code sees it as erasures.</dd>
+<dt>Pairs per output</dt>
+<dd>The number of heralded raw pairs used up for each output pair, one over the code rate.</dd>
+<dt>Peak memory</dt>
+<dd>The largest number of qubits one side holds at the same time while it runs one code, data and check qubits together, with no timing. It differs from memories per node, the 99th percentile of memories in use at the busier node at the operating rate.</dd>
+<dt>1% per pair</dt>
+<dd>The error of each output pair is at most 1%, judged by the upper end of the 95% interval over simulated runs, or by the value itself where it is computed without sampling. In the memory comparisons memory decoherence may add at most a further 0.1 point, the same 1.1% total for every scheme.</dd>
+<dt>Memory lifetime</dt>
+<dd>The dephasing time of a memory qubit. Only dephasing is modelled; relaxation and loss of a stored qubit are not. A lifetime limit of 10 s means memories with dephasing times of at most 10 s.</dd>
+<dt>Projected hardware</dt>
+<dd>A hardware value that no device in the papers we read has shown, taken as a possible future value. Every result that rests on one says so.</dd>
+</dl>
+</main>
+<footer class="site">Work in progress. All values checked; conditions stated with each value. Version of 30 December 2026.</footer>
+</body>
+</html>

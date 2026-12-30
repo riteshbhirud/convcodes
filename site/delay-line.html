@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Delay line and ZALM: memory cost of heralded entanglement with optical delay lines</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.plot.ly/plotly-2.3.1.min.js" integrity="sha384-fMkoetP9HZmkz0eGeXFhvE5odTAs2qpzhnVsTVKgymIfX3vMB1AN2bJPdI8FD2So" crossorigin="anonymous" charset="utf-8"></script>
+</head>
+<body>
+<header class="site">
+<p class="title">Memory cost of heralded entanglement with optical delay lines</p>
+<nav aria-label="Pages"><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="storage.html">Storage requirement</a></li>
+<li><a href="delay-line.html" aria-current="page">Delay line and ZALM</a></li>
+<li><a href="codes.html">Code families</a></li>
+<li><a href="explorer.html">Explorer</a></li>
+<li><a href="memory-wall.html">Memory wall</a></li>
+<li><a href="about.html">About</a></li>
+</ul></nav>
+</header>
+<main class="wide">
+<h1>Delay line with confirmation and ZALM on projected hardware</h1>
+<p>This page compares two two-way architectures that use the same kind of SiV nodes. In the delay line with confirmation, the pair source sits at Bob and Bob's photon waits in passive chained multipass cells until Alice's herald arrives. In ZALM (Chen et al.), each node converts and loads its own photon. Each architecture is followed by its best two-way distillation (two-level entanglement pumping or DEJMPS). The count is the 99th percentile of memories in use at the busier node.</p>
+
+<h2>Component status</h2>
+<dl class="status">
+<dt>Pair source: not demonstrated</dt>
+<dd>No 737 nm/telecom pair source has been demonstrated; our source rate is ZALM's assumed source rate, 7.45e9 pairs per s (Chen et al.).</dd>
+<dt>Frequency conversion: demonstrated</dt>
+<dd>18% telecom to 737 nm conversion with relaxed filtering at 1.6 kHz noise (Bersin et al. 2024); this noise is left out of these runs.</dd>
+<dt>Storage: not demonstrated</dt>
+<dd>The longest low-loss optical storage shown is about 1.25 µs; the holds here are about 0.5 to 2 ms. Large-spot multipass mirrors are shown at about 120 ppm per reflection in air (Guo et al. 2025). The runs use 8.17 ppm per reflection, a sum of LIGO end-mirror values at 1064 nm known to us only through Shiina et al.; 1.6 ppm is at 852 nm in a 4 mm two-mirror cavity (Rempe et al. 1992).</dd>
+<dt>Memory and readout: demonstrated</dt>
+<dd>Nuclear memory over 2 s and readout 0.9998 (Stas et al. 2022; Bhaskar et al. 2020).</dd>
+<dt>Distillation gates: projected</dt>
+<dd>Every distillation circuit that reaches 1% in our runs needs gates between memories in two different SiVs; no such gate has been demonstrated. The only demonstrated SiV gate that moves an electron superposition onto the nuclear memory is at 93.7% (Stas et al. 2022).</dd>
+</dl>
+
+<h2>Memories as a function of distance</h2>
+<div class="controls">
+<fieldset><legend>Telecom to 737 nm conversion efficiency, in both architectures</legend>
+<label><input type="radio" name="conv" value="0.18" checked> 0.18 (demonstrated; main case)</label>
+<label><input type="radio" name="conv" value="0.30"> 0.30</label>
+<label><input type="radio" name="conv" value="0.5"> 0.5</label>
+<label><input type="radio" name="conv" value="none"> no conversion in either</label>
+</fieldset>
+</div>
+<div id="demoChart" class="chart" role="img" aria-label="Memories at the busier node as a function of distance for the delay line with confirmation and for ZALM"></div>
+<p class="readout" id="demoNote"></p>
+<noscript><p class="noscript">The interactive chart needs JavaScript. The main result is stated below.</p></noscript>
+<p class="conditions">Only distances at which both architectures are within the source rate are drawn. Hover over a point for its count, the ratio of the two counts and the distillation used. Conditions: projected gate error 1.25e-3 on every two-way gate in both architectures (from the CnNOTe population fidelity of 0.999 in the Stas et al. 2022 supplement, likely optimistic; the demonstrated CeNOTn gate is 93.7 ± 0.7%); readout error 0; memory dephasing time 2.1 s; storage a passive chain of designed 46 µs cells (Shiina et al., preprint) at 8.17 ppm per reflection, with 1% loss per joint between cells (Shiina et al.'s assumed value; assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ), 1% in/out coupling once (assumed) and one 0.06 dB switch; the extra hold of whole cells charged; conversion once at Alice in the delay line, before any memory is loaded, and once at each ZALM node; conversion noise and ZALM's heralding efficiency left out; 1% per pair plus a 0.1-point allowance for memory decoherence in both; 99th percentile at the busier node in both; correction waits charged to both; SiV loading 0.423 (fidelity at least 0.944) on both sides; each distance at the output rate of our main comparisons at a lifetime limit of 2 s; counts of independent memories with no crosstalk; no node of this size has been built.</p>
+
+<h2>Main result</h2>
+<div class="statement">
+<p>On projected hardware, with passive chained cells (1% per joint; assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ) and one telecom to 737 nm conversion per memory photon in both architectures (18%, demonstrated), the delay line with confirmation needs fewer memories than ZALM from 50 to about 100 km (50 km is the shortest distance we computed), by up to 6.4 times (6.45), within the source rate. For example, at 100 km the delay line needs 4,579 memories at the busier node and ZALM 29,530.</p>
+<p>This is mainly because Alice converts her photon before any memory is loaded, so a failed conversion costs only source rate. In ZALM, a failed conversion at one node leaves the other node's loaded memory waiting. Without conversion in either architecture the delay line needs fewer only from about 80 to 135 km, by up to 1.6 times.</p>
+</div>
+
+<h2>Sensitivities</h2>
+<ul>
+<li>At conversion 0.18 the delay line needs fewer memories from 50 to about 100 km (3.7 to 7.2 times) under every storage model we ran, under both ways of budgeting memory decoherence, at projected gate error 1e-3 and at perfect gates and readout. One cell recirculated through a switch at 1.2% per pass is a sensitivity only, since a recirculating cell cannot keep loading while it stores.</li>
+<li>With the converter's noise counted (a hypothetical combination of Bersin et al.'s 18% up-conversion at 1.63 kHz, no fine filter, with our fiber link; a herald window derived from the SiV photon bandwidth, false heralds at SiV loading 0.423), the delay line keeps 50 to 95 km, 4.0 to 5.0 times; at 100 km it is just over the source rate.</li>
+<li>With mirror loss set to the large-spot multipass values measured so far (about 120 ppm per reflection, Guo et al. 2025, at 562.7 nm in air over 378 reflections), the chained-cell delay line (Shiina et al.'s 46 µs cells, with 1% loss per cell connector and 1% coupling assumed; assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ) loses more than 99.98% of photons over the hold, and the delay line with confirmation still reaches 1% in the model, but needs at least about 760 times more memories than ZALM (4.2 million compared with 5,522 at 50 km) and is within the source rate at no distance.</li>
+<li>On both satellite links (40 dB and 50 dB) ZALM needs fewer memories.</li>
+<li>At 0.1% per pair neither architecture reaches the target with DEJMPS or pumping at projected gate error 1.25e-3 or 1e-3; at perfect gates and readout the delay line needs fewer at 50 to 90 km within the source rate (4.36 to 5.95 times).</li>
+</ul>
+</main>
+<footer class="site">Work in progress. All values checked; conditions stated with each value. Version of 30 December 2026.</footer>
+<script src="data/delay_zalm.js"></script>
+<script src="js/common.js"></script>
+<script src="js/delay.js"></script>
+</body>
+</html>
