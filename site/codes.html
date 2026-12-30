@@ -56,7 +56,7 @@
 
 <section class="stepper" id="stream-stepper" aria-labelledby="h-stream">
 <h2 id="h-stream">Stream: 9 qubits of memory</h2>
-<p>A rate 1/3 stream whose outer checks reach one frame ahead, over inner blocks of 10 photons (each inner block: a two-photon Z Z check on each of five photon pairs, plus the four checks of the five-qubit code across the five pairs): 30 pairs per output. Shown are two frames in the middle of the stream. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.63% per pair, 95% interval 0.62% to 0.63%.)</span></p>
+<p>A rate 1/3 stream whose outer checks reach one frame ahead, over inner blocks of 10 photons (each inner block: a two-photon Z Z check on each of five photon pairs, plus four checks across the five pairs, which form a [[5,1,2]] code on the pair logicals; the whole block is a [[10,1,3]] code): 30 pairs per output. Shown are two frames in the middle of the stream. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.63% per pair, 95% interval 0.62% to 0.63%.)</span></p>
 <div class="st-controls">
 <button type="button" class="st-play" aria-pressed="false">Play</button>
 <button type="button" class="st-back">Step back</button>
