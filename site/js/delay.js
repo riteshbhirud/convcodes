@@ -4,7 +4,7 @@
     document.getElementById('demoNote').textContent = 'The plotting library did not load. The main result is stated below; an offline copy of this site includes the library.';
     return;
   }
-  /* Range statements as written in the checked results, one per conversion efficiency. */
+  /* Range statements, one per conversion efficiency. */
   var SUMMARY = {
     '0.18': 'Conversion 0.18 in both: within the source rate the delay line with confirmation needs fewer memories than ZALM from 50 to about 100 km, by 4.25 to 6.45 times at the busier node; from 105 km ZALM is over its source rate.',
     '0.30': 'Conversion 0.30 in both: within the source rate the delay line needs fewer from 50 to about 110 km, by 2.61 to 4.33 times.',

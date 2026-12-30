@@ -1,7 +1,7 @@
 /* Storage requirement charts. Data: window.STORAGE_SPACING, window.STORAGE_DISTANCE (data/*.js). */
 (function () {
   if (typeof Plotly === 'undefined') {
-    document.getElementById('spacingNote').textContent = 'The plotting library did not load. The checked static figure below shows the same requirements; an offline copy of this site includes the library.';
+    document.getElementById('spacingNote').textContent = 'The plotting library did not load. The static figure below shows the same requirements; an offline copy of this site includes the library.';
     return;
   }
   var SER = [
