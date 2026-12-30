@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Protocol timeline: memory cost of heralded entanglement with optical delay lines</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/timeline.css">
+<script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site">
+<p class="title">Memory cost of heralded entanglement with optical delay lines</p>
+<nav aria-label="Pages"><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="codes.html">Codes, step by step</a></li>
+<li><a href="timeline.html" aria-current="page">Protocol timeline</a></li>
+<li><a href="storage.html">Storage requirement</a></li>
+<li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="performance.html">Codes under noise</a></li>
+<li><a href="memory-wall.html">Memory wall</a></li>
+</ul></nav>
+</header>
+<main class="wide">
+<h1>Protocol timeline</h1>
+<p>Each panel follows one pair through a scheme: distance along the link runs across, time runs down. A photon in fiber moves sideways as time passes; a photon in a delay line or a qubit in a memory stays at its node, so it is a vertical line.</p>
+
+<div class="tl-control">
+<label for="tlX">Distance between Alice and Bob</label>
+<input type="range" id="tlX" min="50" max="300" step="1" value="171">
+<output id="tlXv" for="tlX"></output>
+<span class="tl-presets"><button type="button" data-km="50">50 km</button><button type="button" data-km="171">171 km</button><button type="button" data-km="232">232 km</button><button type="button" data-km="300">300 km</button></span>
+</div>
+
+<ul class="tl-key" aria-label="Key">
+<li><span class="tl-sw tl-sw-photon"></span>photon (in fiber, or held in Bob's delay line)</li>
+<li><span class="tl-sw tl-sw-msg"></span>classical message</li>
+<li><span class="tl-sw tl-sw-mem"></span>memory holding a qubit</li>
+<li><span class="tl-sw tl-sw-mark"></span>memory hold set by the code, not drawn to scale</li>
+<li><span class="tl-sw tl-sw-load"></span>photon loaded into a memory</li>
+<li>time axis fixed at 0 to 5 ms for every distance</li>
+</ul>
+
+<div id="tlPanels" class="tl-panels"></div>
+<p class="caption">Move the distance and watch the green lines. In ZALM and in confirmation a memory waits for a message from the far node, so its hold grows with the distance. With one-way codes the wait moves into Bob's delay line and nothing comes back to Alice, which is why one-way codes can run without memory that grows with distance, as long as the loss of Bob's photons after the herald stays below half. This does not make their memories shorter lived: in fiber our one-way memories need a longer lifetime than those of multiplexing (about 2.5 s compared with about 0.08 s at 171 km, our best point within the source rate, if the delay line loses at most 30% over the hold, with conversion at 18% and Alice's loading at 0.423).</p>
+
+<div id="tlReadout" class="tl-readout" aria-live="polite"></div>
+<noscript><p class="noscript">The timeline needs JavaScript.</p></noscript>
+
+<h2>What each scheme does</h2>
+<dl class="terms">
+<dt>ZALM</dt>
+<dd>The pair source sits at the midpoint. Each node converts its photon to 737 nm and loads it into a memory, which then waits for the far node's herald before the pair is known to be complete.</dd>
+<dt>Delay line with confirmation</dt>
+<dd>The pair source sits at Bob. Alice converts and loads every photon that reaches her and heralds it; when the herald arrives Bob takes his photon out of the delay line, loads it and tells Alice whether the pair is kept. Alice holds her qubit about one round trip until that answer, then keeps or resets it.</dd>
+<dt>Delay line with one-way codes</dt>
+<dd>The same source and delay line. Alice sends her herald and her check outcomes, Bob applies the correction, and nothing comes back. A photon lost in the delay line is an erasure that the code corrects, so one-way codes need the loss of Bob's photons after the herald to stay below half.</dd>
+</dl>
+</main>
+<script src="data/timeline_params.js"></script>
+<script src="js/timeline.js"></script>
+</body>
+</html>

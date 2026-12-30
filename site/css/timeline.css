@@ -1,0 +1,45 @@
+/* Protocol timeline (timeline.html only). */
+.tl-control { margin: 1.4rem 0 0.6rem 0; font-size: 0.95rem; max-width: 40rem; }
+.tl-control label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+.tl-control input[type="range"] { width: 100%; }
+.tl-control output { display: inline-block; min-width: 5rem; }
+.tl-presets { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; margin-left: 0.4rem; }
+.tl-presets button {
+  font: inherit; font-size: 0.85rem; padding: 0.1rem 0.5rem; background: #ffffff; color: #0072B2;
+  border: 1px solid #b8b8b8; border-radius: 3px; cursor: pointer;
+}
+.tl-presets button:hover, .tl-presets button:focus { border-color: #0072B2; }
+.tl-key { list-style: none; padding: 0; margin: 0.8rem 0 0.4rem 0; display: flex; flex-wrap: wrap; gap: 0.3rem 1.6rem; font-size: 0.9rem; }
+.tl-key li { max-width: none; }
+.tl-sw { display: inline-block; width: 1.6rem; height: 0; vertical-align: middle; margin-right: 0.45rem; border-top: 2px solid; }
+.tl-sw-photon { border-color: #0072B2; }
+.tl-sw-msg { border-color: #E69F00; }
+.tl-sw-mem { border-top-width: 6px; border-color: #009E73; }
+.tl-sw-mark { width: 0.55rem; height: 0.55rem; border: 0; background: #009E73; }
+.tl-sw-load { width: 0.55rem; height: 0.55rem; border: 0; border-radius: 50%; background: #000000; }
+.tl-panels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 0.6rem 0 0.4rem 0; }
+.tl-panel { margin: 0; }
+.tl-panel svg { width: 100%; height: auto; display: block; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.tl-title { font-size: 15px; font-weight: 600; fill: #1a1a1a; }
+.tl-sub { font-size: 12.5px; fill: #4a4a4a; }
+.tl-axis text { font-size: 11px; fill: #4a4a4a; }
+.tl-axis line { stroke: #7a7a7a; }
+.tl-axlabel { font-size: 12px; fill: #4a4a4a; }
+.tl-node { stroke: #d0d0d0; stroke-width: 1; }
+.tl-nodename { font-size: 13px; font-weight: 600; fill: #1a1a1a; }
+.tl-src { font-size: 11.5px; fill: #4a4a4a; }
+.tl-photon { stroke-width: 2; }
+.tl-delay { stroke-width: 4; }
+.tl-msg { stroke-width: 2; }
+.tl-mem { stroke-width: 7; }
+.tl-lab { font-size: 12px; fill: #1a1a1a; paint-order: stroke; stroke: #ffffff; stroke-width: 4px; stroke-linejoin: round; }
+.tl-memlab { fill: #006b4e; }
+.tl-readout { margin: 1rem 0 1rem 0; font-size: 0.93rem; }
+.tl-table { border-collapse: collapse; width: 100%; }
+.tl-table th, .tl-table td { text-align: left; vertical-align: top; padding: 0.3rem 0.8rem 0.3rem 0; }
+.tl-table thead th { border-bottom: 1px solid #7a7a7a; font-weight: 600; }
+.tl-table tbody th { font-weight: 400; color: #4a4a4a; }
+.caption { font-size: 0.9rem; color: #4a4a4a; max-width: 50rem; }
+@media (max-width: 52rem) {
+  .tl-panels { grid-template-columns: 1fr; max-width: 26rem; }
+}

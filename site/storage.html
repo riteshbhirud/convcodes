@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Storage requirement: memory cost of heralded entanglement with optical delay lines</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/storage.css">
 <script src="https://cdn.plot.ly/plotly-2.3.1.min.js" integrity="sha384-fMkoetP9HZmkz0eGeXFhvE5odTAs2qpzhnVsTVKgymIfX3vMB1AN2bJPdI8FD2So" crossorigin="anonymous" charset="utf-8"></script>
 </head>
 <body>
@@ -13,61 +14,70 @@
 <p class="title">Memory cost of heralded entanglement with optical delay lines</p>
 <nav aria-label="Pages"><ul>
 <li><a href="index.html">Overview</a></li>
+<li><a href="codes.html">Codes, step by step</a></li>
+<li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html" aria-current="page">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
-<li><a href="codes.html">Code families</a></li>
+<li><a href="performance.html">Codes under noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
 <main class="wide">
 <h1>Storage requirement</h1>
-<p>Both the delay line with confirmation and our one-way codes hold Bob's photon in optical storage while Alice's herald travels to Bob. No storage demonstrated today meets the losses these results assume, so we state the storage as a requirement: the largest mirror loss per reflection that each condition allows.</p>
-<p>The storage modelled is a chain of multipass cells of the kind designed by Shiina et al. (a preprint): mirrors 2.033 m apart, 46 µs and 6,678 reflections per cell, with 1% in/out coupling counted once (assumed) and a 0.06 dB output switch (Wang et al., measured at 1550 to 1570 nm). The hold is the light time of the link, 2 × distance × 1.5 / c, so at 171 km the photon is held 1.711 ms, which needs 38 cells and 253,764 reflections. Mirror-only numbers (lossless joints between cells) are given first, since they depend little on how the cells are built. Numbers with a loss per joint assume that each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</p>
+<p>In both delay line schemes Bob's photon waits in optical storage while Alice's herald travels to Bob. The storage here is a chain of multipass cells of the kind designed by Shiina et al. (a preprint): each cell holds 6,678 reflections and takes 46 µs at the designed mirror spacing of 2.033 m. Pick a distance, a spacing and the losses, and see how much of the photon survives the hold.</p>
 
-<h2>Three conditions</h2>
+<section class="st-controls" aria-label="Settings">
+<div class="st-control">
+<label for="stX">Distance between Alice and Bob</label>
+<input type="range" id="stX" min="50" max="300" step="1" value="171">
+<output id="stXv" for="stX"></output>
+<span class="st-presets"><button type="button" data-km="100">100 km</button><button type="button" data-km="171">171 km</button><button type="button" data-km="232">232 km</button></span>
+</div>
+<div class="st-control">
+<label for="stD">Mirror spacing (the spacings we computed, 1 to 50 m)</label>
+<input type="range" id="stD" min="0" max="13" step="1" value="3">
+<output id="stDv" for="stD"></output>
+</div>
+<div class="st-control">
+<label for="stP">Mirror loss per reflection</label>
+<input type="range" id="stP" min="-1" max="2.477" step="0.01" value="0.204">
+<output id="stPv" for="stP"></output>
+<span class="st-presets"><button type="button" data-ppm="1.6">Rempe et al., 1.6 ppm</button><button type="button" data-ppm="8.17">Shiina et al. design, 8.17 ppm</button><button type="button" data-ppm="120">Guo et al., 120 ppm</button></span>
+</div>
+<div class="st-control">
+<label for="stJ">Loss per joint between cells</label>
+<input type="range" id="stJ" min="0" max="3" step="0.01" value="0">
+<output id="stJv" for="stJ"></output>
+<span class="st-presets"><button type="button" data-joint="0">lossless joints</button><button type="button" data-joint="1">1% per joint</button></span>
+</div>
+</section>
+
+<div id="stReadout" class="st-readout" aria-live="polite"></div>
+<noscript><p class="noscript">The calculator needs JavaScript.</p></noscript>
+
+<h2>Total loss as the mirror loss changes</h2>
+<div id="stMirror" class="chart" role="img" aria-label="Total loss over the hold as a function of mirror loss per reflection, with the 30% line, the one-way 50% line and the 10 times target where it was computed"></div>
+<p class="caption">The blue line is the total loss over the hold at the distance, spacing and joint loss chosen above; the black point is the chosen mirror loss. Where the blue line crosses a horizontal line is the largest mirror loss that condition allows. Dotted lines are mirror losses reported in papers we read; none is at 737 nm, the wavelength of Bob's photon. At a nonzero joint loss the line holds assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</p>
+
+<h2>Total loss across distance</h2>
+<div id="stDistance" class="chart" role="img" aria-label="Total loss over the hold as a function of distance at the chosen spacing and losses, with the points where the 10 times target was computed"></div>
+<p class="caption">The line steps up wherever the hold needs one more whole cell. The points are the largest total loss at which the delay line with confirmation needs 10 times fewer memories than ZALM at this spacing, shown only where we computed it and not joined. At 2.033 m it is reached from 65 to 100 km; at the other spacings it was computed at 75 and 100 km (reached at both, except 75 km at 30 m) and from 150 to 300 km; at 150 to 300 km it is not reached. At a nonzero joint loss the line holds assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</p>
+
+<h2>Conditions</h2>
 <dl class="terms">
 <dt>30% over the hold</dt>
-<dd>The condition under which our one-way results were computed. 30% over the hold is 1.55 dB, whatever the hold. If the delay line loses at most 30% over the hold, then the one-way results hold; no storage demonstrated today meets this.</dd>
+<dd>If the delay line loses at most 30% over the hold, then the one-way results on these pages apply. 30% is 1.55 dB, whatever the hold. No storage demonstrated today meets it.</dd>
 <dt>One-way 50% line</dt>
-<dd>One-way codes are possible at all only if less than half of the photons are lost over the hold, here with perfect loading at Bob. At today's loading at Bob (SiV 0.423) no storage meets this line, even a perfect delay line.</dd>
+<dd>One-way codes are possible at all only if the loss of Bob's photons after the herald stays below half; with perfect loading at Bob that is less than half of the photons lost over the hold. At today's loading at Bob (SiV 0.423) no storage meets this line, not even a perfect delay line.</dd>
 <dt>10 times fewer memories than ZALM</dt>
-<dd>The target that the delay line with confirmation needs 10 times fewer memories than ZALM at the busier node, both followed by their best two-way distillation, both within the source rate, with telecom to 737 nm conversion at 0.18 charged to both. At the designed spacing this target is reachable only from about 65 to 100 km, and only with storage that no device has shown.</dd>
+<dd>The delay line with confirmation needs 10 times fewer memories than ZALM at the busier node, both followed by their best two-way distillation, both within the source rate, with telecom to 737 nm conversion at 0.18 charged to both. Projected gate error 1.25e-3, memory dephasing time 2.1 s, SiV loading 0.423 at both nodes, 1% plus a 0.1-point allowance for memory decoherence in both architectures, 99th-percentile sizing, correction waits charged. The extra hold of whole cells is charged to Alice's memory, so the allowed total changes with the spacing. No 737 nm/telecom pair source has been demonstrated; our source rate is ZALM's assumed source rate.</dd>
+<dt>Storage model</dt>
+<dd>The hold is the light time of the link, 2 × distance × 1.5 / c. A longer spacing keeps 6,678 reflections per cell, so each cell takes longer (46 µs × spacing / 2.033 m) and fewer whole cells cover the hold; above 2.033 m this assumes mirrors large enough for the larger spots. Every case adds 1% in/out coupling once (assumed) and a 0.06 dB output switch (Wang et al., measured at 1550 to 1570 nm). Every joint loss value, and every value at a nonzero joint loss, holds assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</dd>
+<dt>Mirror losses as read</dt>
+<dd>1.6 ppm at 852 nm in a 4 mm two-mirror cavity (Rempe et al. 1992; the loss is assumed to carry over to a long multipass line); 8.17 ppm is the sum of three LIGO end-mirror values at 1064 nm, known to us only through Shiina et al.; 120 ppm per reflection was measured by Guo et al. (2025) on a multipass cell at 562.7 nm in air over 378 reflections. We have not read a ppm-level multipass value at 737 nm.</dd>
 </dl>
-
-<h2>Allowed mirror loss as a function of spacing</h2>
-<p>Each colour is one condition at one distance; the mirror spacing runs from 1 to 50 m. We keep 6,678 reflections per cell, so a longer spacing means a longer cell (46 µs × spacing / 2.033 m) and fewer whole cells over the hold; at up to 50 m this assumes mirrors large enough for the larger spots. The allowed loss jumps between neighbouring spacings because the hold is rounded up to whole cells. Grey dotted lines are mirror losses reported in the papers we read; none is at 737 nm (see the note under the numbers below). Hover over a point for its conditions.</p>
-<div class="controls">
-<fieldset><legend>Joints between cells</legend>
-<label><input type="radio" name="joints" value="lossless" checked> lossless joints (mirrors only)</label>
-<label><input type="radio" name="joints" value="j1"> 1% loss per joint</label>
-</fieldset>
-</div>
-<div id="spacingChart" class="chart" role="img" aria-label="Allowed mirror loss per reflection as a function of mirror spacing"></div>
-<p class="readout" id="spacingNote"></p>
-<noscript><p class="noscript">The interactive charts need JavaScript. The static figure below shows the same requirements.</p></noscript>
-
-<h2>Allowed mirror loss as a function of distance</h2>
-<p>At the designed spacing of 2.033 m. The points are the distances for which the values are quoted in our results; lines join them only to guide the eye.</p>
-<div id="distanceChart" class="chart" role="img" aria-label="Allowed mirror loss per reflection as a function of distance at 2.033 m spacing"></div>
-<p class="readout" id="distanceNote"></p>
-
-<h2>Values at the designed and other spacings</h2>
-<div class="statement">
-<p>With lossless joints, for the 30% condition the mirrors may lose at most 2.27 ppm per reflection at 100 km, 1.31 ppm at 171 km (the main comparison point), 0.98 ppm at 232 km and 0.76 ppm at 300 km. At 171 km the allowed loss grows about in proportion to the spacing: about 0.66 ppm at 1 m, 1.3 ppm at the designed 2.033 m, 6.23 ppm at 10 m and 25 ppm at 50 m, if the mirrors are large enough. The 120 ppm of the multipass cell built by Guo et al. does not meet it at 50 m or less; it fits only the 10 times target at 100 km at 50 m spacing, where the mirror size has not been checked.</p>
-<p>With 18% conversion charged to both architectures, 10 times fewer memories than ZALM is reachable only at about 65 to 100 km at the designed spacing, and there the mirrors may lose at most about 1.5 to 5 ppm per reflection at 1% per joint (75 to 100 km), between five and six nines; this assumes that each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</p>
-<p>The lowest mirror loss we have found reported, 1.6 ppm (Rempe et al. 1992, at 852 nm, in a 4 mm cavity), meets the 30% condition at the designed spacing only up to about 140 km with lossless joints. With 1% joints, and if each cell still holds about 6,678 reflections as in the Shiina et al. design (cells at other spacings may differ), 1.6 ppm mirrors meet the 10 times target from 80 km at the designed spacing, and at 171 km they fit the 30% condition from 5 m spacing; the 8.17 ppm assumed in the Shiina et al. design fits it from 20 m.</p>
-<p class="conditions">Mirror losses as read: 1.6 ppm at 852 nm in a 4 mm two-mirror cavity (Rempe et al. 1992; the loss is assumed to carry over to a long multipass line); 8.17 ppm is the sum of three LIGO end-mirror values at 1064 nm, known to us only through Shiina et al.; 120 ppm per reflection was measured by Guo et al. (2025) on a multipass cell at 562.7 nm in air over 378 reflections. Bob's photon is at 737 nm, where we have not read a ppm-level multipass value. The 10 times target is at projected gate error 1.25e-3, memory dephasing time 2.1 s, SiV loading 0.423 at both nodes, 1% plus a 0.1-point allowance for memory decoherence in both architectures; no 737 nm/telecom pair source has been demonstrated, and our source rate is ZALM's assumed source rate.</p>
-</div>
-
-<h2>Figure</h2>
-<figure>
-<img src="img/storage_target.png" alt="Largest mirror loss per reflection allowed by each requirement, as a function of loss per joint (left) and reflections per cell (right)">
-<figcaption>What storage loss is needed. Each line is the largest mirror loss per reflection allowed by one requirement; colour gives the requirement and the label at the line gives the distance. Solid blue: the delay line with confirmation needs 10 times fewer memories than ZALM at the busier node, both architectures with two-way distillation (the best of DEJMPS and pumping) and both within the source rate, reachable only at 65 to 100 km (75 and 100 km drawn). Dash-dot blue: the same with no frequency conversion in either architecture (sensitivity), reachable only at 140 to 175 km (165 km drawn). Green dotted: the delay line loses at most 30% over the hold, drawn at the 232 km hold (at most 0.98 ppm with lossless joints); at 171 km, the main comparison point, the 30% condition needs mirrors of at most 1.31 ppm with lossless joints, or joints of at most 0.87% with lossless mirrors, and is not met with 1% joints (assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ). Orange dashed: one-way codes possible at all (total erasure below 50%) if loading at Bob were perfect; at today's loading (SiV 0.423) no storage meets this line. Left: chained cells of 6,678 reflections at 2.033 m spacing, with the loss per joint between cells on the horizontal axis; for one recirculated cell read it as the switch and relay loss per pass (a recirculating cell cannot load new photons while it holds earlier ones). Right: 1% loss per joint (Shiina et al.'s assumed value; assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ), cell size varied with the pass time in proportion. Every case adds 1% in/out coupling once (assumed) and a 0.06 dB output switch. Diamond: the Shiina et al. design, chained cells at 1% per joint assumed. Open circle: a hypothetical combination of the 1.2% per pass of a 10 ns free-space loop at 1590 nm (Kaneda and Kwiat 2019) with the 8.17 ppm mirrors. Conditions: projected gate error 1.25e-3 per two-qubit gate (from the CnNOTe population fidelity of 0.999 in the Stas et al. 2022 supplement, likely optimistic; the demonstrated CeNOTn gate is 93.7%); memory dephasing time 2.1 s; 1% plus a 0.1-point allowance for memory decoherence in both architectures; SiV loading 0.423 at both nodes; 99th-percentile sizing at the busier node; correction waits charged; the extra hold of whole 46 µs cells charged to Alice's memory; conversion efficiency 0.18 (Bersin et al., demonstrated), once at Alice before any memory is loaded and once at each ZALM node.</figcaption>
-</figure>
 </main>
-<script src="data/storage_spacing.js"></script>
-<script src="data/storage_distance.js"></script>
-<script src="js/common.js"></script>
+<script src="data/storage_targets.js"></script>
 <script src="js/storage.js"></script>
 </body>
 </html>

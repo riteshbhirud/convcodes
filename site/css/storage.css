@@ -1,0 +1,21 @@
+/* Storage requirement calculator (storage.html only). */
+.st-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 2.4rem; margin: 1.4rem 0 1.2rem 0; font-size: 0.95rem; }
+.st-control label { display: block; font-weight: 600; margin-bottom: 0.2rem; }
+.st-control input[type="range"] { width: 100%; }
+.st-control output { display: inline-block; min-width: 9rem; }
+.st-presets { display: inline-flex; flex-wrap: wrap; gap: 0.3rem 0.5rem; margin-left: 0.4rem; }
+.st-presets button {
+  font: inherit; font-size: 0.85rem; padding: 0.1rem 0.5rem; background: #ffffff; color: #0072B2;
+  border: 1px solid #b8b8b8; border-radius: 3px; cursor: pointer;
+}
+.st-presets button:hover, .st-presets button:focus { border-color: #0072B2; }
+.st-readout { background: #f5f5f2; padding: 0.9rem 1.1rem; margin: 0.6rem 0 1.4rem 0; font-size: 0.95rem; }
+.st-readout p { max-width: none; margin: 0 0 0.6rem 0; }
+.st-table { border-collapse: collapse; width: 100%; margin: 0.4rem 0 0.6rem 0; font-size: 0.92rem; }
+.st-table th, .st-table td { text-align: left; padding: 0.25rem 0.8rem 0.25rem 0; vertical-align: top; }
+.st-table thead th { font-weight: 600; border-bottom: 1px solid #7a7a7a; }
+.st-table tbody th { font-weight: 400; }
+.caption { font-size: 0.9rem; color: #4a4a4a; max-width: 50rem; }
+@media (max-width: 48rem) {
+  .st-controls { grid-template-columns: 1fr; }
+}

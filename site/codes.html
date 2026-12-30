@@ -4,56 +4,90 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Code families: memory cost of heralded entanglement with optical delay lines</title>
+<title>Codes, step by step: memory cost of heralded entanglement with optical delay lines</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/codes.css">
 </head>
 <body>
 <header class="site">
 <p class="title">Memory cost of heralded entanglement with optical delay lines</p>
 <nav aria-label="Pages"><ul>
 <li><a href="index.html">Overview</a></li>
+<li><a href="codes.html" aria-current="page">Codes, step by step</a></li>
+<li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
-<li><a href="codes.html" aria-current="page">Code families</a></li>
+<li><a href="performance.html">Codes under noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
-<main>
-<h1>Code families</h1>
-<p>In our one-way scheme Bob's photons arrive one at a time after the delay line, and a code corrects the photons lost on the way (erasures). We search two families of codes. Nested (concatenated) codes place one code inside another, for example a repetition code inside a repetition code. Streams are convolutional codes: some checks reach from one frame of photons into the next, so the code is not cut into separate blocks. What matters for memory is how many qubits one side holds at once: the peak memory, data and check qubits together.</p>
+<main class="wide">
+<h1>Codes, step by step</h1>
+<p>Bob's photons come out of the delay line one at a time, and a code corrects the ones lost on the way. Each check of the code has its own check qubit, opened at the check's first photon and measured and freed after its last. An arriving photon is coupled to the checks that act on it and then measured at once. The two step-throughs below follow this schedule as our simulator runs it. Counts are for one side; both sides hold the same number.</p>
+<noscript><p class="noscript">The step-throughs need JavaScript.</p></noscript>
 
-<h2>Why the memory stays small</h2>
-<p>Each arriving data qubit is coupled to all its open checks and then measured at once. What waits between inner blocks are therefore the check qubits of the open outer checks, not data qubits. The peak memory is one arriving data qubit plus the largest number of open checks per level.</p>
-<p>Which family gives the smallest memory depends on how many pairs per output we allow. With very few pairs per output a stream gives the smallest memory: 15 qubits with only 8 pairs, and 9 qubits with 30 pairs (0.63%). From 100 pairs per output up, nested codes are smallest at 1%: 7 qubits with up to 100 pairs and 5 with up to 1,000. The reason: no nested code with one kept qubit that we searched reaches 1% with 30 pairs per output or fewer. <span class="conditions">(30% erasure as a code tolerance, erasures only, perfect gates, code failure at most 1% with memory decoherence off.)</span></p>
+<section class="stepper" id="nested-stepper" aria-labelledby="h-nested">
+<h2 id="h-nested">Nested code: 5 qubits of memory</h2>
+<p>A repetition code of 7 inside a repetition code of 57: 399 pairs per output and 398 checks. Inner checks act on two neighbouring photons of a block of 7; outer checks act on all 14 photons of two neighbouring blocks. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.99% per pair, closed form.)</span></p>
+<div class="st-controls">
+<button type="button" class="st-play" aria-pressed="false">Play</button>
+<button type="button" class="st-back">Step back</button>
+<button type="button" class="st-fwd">Step forward</button>
+<label class="st-sliderlab">Arrival <input type="range" class="st-slider" step="1" aria-label="Arrival, nested code"></label>
+<label>Speed <select class="st-speed"><option value="normal">normal</option><option value="fast">fast</option></select></label>
+</div>
+<p class="st-time"></p>
+<p class="st-counter" aria-live="polite"></p>
+<svg class="st-main" role="img" aria-label="Memory slots of one side over the arrivals of three blocks"></svg>
+<ul class="st-legend">
+<li><span class="sw sw-photon"></span>photon in memory (grey: measured and freed)</li>
+<li><span class="sw sw-band"></span>current arrival</li>
+<li>each row is one memory slot; a slot is reused by later checks</li>
+<li><span class="sw sw-inner"></span>inner check qubit</li>
+<li><span class="sw sw-outer"></span>outer check qubit</li>
+<li><span class="sw sw-box"></span>coupled to the arriving photon (letter: Pauli of the coupling)</li>
+<li><span class="sw sw-end"></span>measured and freed (faded afterwards)</li>
+<li>a bar at the left or right edge continues outside the arrivals shown</li>
+</ul>
+<ol class="st-events"></ol>
+<svg class="st-profile" role="img" aria-label="Memories in use at each of the 399 arrivals"></svg>
+<p class="caption">What to look at: the counter first reaches 5 at arrival 9 and is at 5 for photons 2 to 6 of every block from block 2 to block 56, 275 of the 399 arrivals. After the last photon of a block only one outer check qubit is held, not a photon.</p>
+</section>
 
-<h2>The nested code with 5 qubits of memory</h2>
-<figure>
-<img src="img/nested.png" alt="Order of operations and qubits alive for the nested code with peak memory 5">
-<figcaption>Order of operations for the nested code that reaches 5 qubits of memory per side: a repetition code of 7 inside a repetition code of 57 (57 blocks of 7 photons, 399 photons per output pair). (a) First three blocks. Photons arrive one at a time (top row); each is coupled to every check that is open at its arrival and then measured and freed in the same step. Each check has its own check qubit, opened at its first photon and measured and freed after its last. Inner checks: Z on two neighbouring photons of a block (6 per block, 342 in all). Outer checks: X on all 14 photons of two neighbouring blocks (56 in all), open for 14 arrivals. Rows are in the order the checks are coupled: at photons 1, 8 and 15 the inner Z Z check is coupled before the outer X check. Letters give the Pauli of each coupling. (b) Qubits alive on one side at each arrival. The peak of 5 (1 photon, 2 inner and 2 outer check qubits) occurs at photons 2 to 6 of every block from block 2 to block 56, 275 of the 399 arrivals. Between blocks only one open outer check qubit is held, not a kept photon. One photon is kept as the output pair; it leaves the count at its arrival, but its correction is known only after the last check closes at arrival 399. (c) Count over all 399 arrivals; the first and last blocks (1 and 57) peak at 4. Conditions: 30% loss per photon as a code tolerance, not a delay-line operating point (no storage demonstrated today meets 30% over the hold), perfect gates and measurements; failure per pair 0.99% (closed form; a fresh rerun of 10^8 outputs gives 0.009893, 95% interval 0.009873 to 0.009912, just under the 1% target). This is not the code used at the 1 s lifetime limit in our main comparison, which is a different nested code with peak 10 and 50 pairs per output.</figcaption>
-</figure>
-<p>The 5-qubit code pays for its small memory with a low rate: 399 pairs per output. It also has essentially no room for unflagged loading errors at its design point: with the decoder that corrects erased qubits only, its failure rises to 1.8% at loading error 1e-4. <span class="conditions">(30% erasure as a code tolerance, perfect gates and readout, memory decoherence off.)</span></p>
+<section class="stepper" id="stream-stepper" aria-labelledby="h-stream">
+<h2 id="h-stream">Stream: 9 qubits of memory</h2>
+<p>A rate 1/3 stream whose outer checks reach one frame ahead, over inner blocks of 10 photons (each inner block: a two-photon Z Z check on each of five photon pairs, plus the four checks of the five-qubit code across the five pairs): 30 pairs per output. Shown are two frames in the middle of the stream. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.63% per pair, 95% interval 0.62% to 0.63%.)</span></p>
+<div class="st-controls">
+<button type="button" class="st-play" aria-pressed="false">Play</button>
+<button type="button" class="st-back">Step back</button>
+<button type="button" class="st-fwd">Step forward</button>
+<label class="st-sliderlab">Arrival <input type="range" class="st-slider" step="1" aria-label="Arrival, stream"></label>
+<label>Speed <select class="st-speed"><option value="normal">normal</option><option value="fast">fast</option></select></label>
+</div>
+<p class="st-time"></p>
+<p class="st-counter" aria-live="polite"></p>
+<svg class="st-main" role="img" aria-label="Memory slots of one side over two frames of the stream"></svg>
+<ul class="st-legend">
+<li><span class="sw sw-photon"></span>photon in memory (grey: measured and freed)</li>
+<li><span class="sw sw-band"></span>current arrival</li>
+<li>each row is one memory slot; a slot is reused by later checks</li>
+<li><span class="sw sw-inner"></span>inner check qubit</li>
+<li><span class="sw sw-outer"></span>outer check qubit</li>
+<li><span class="sw sw-box"></span>coupled to the arriving photon (letter: Pauli of the coupling)</li>
+<li><span class="sw sw-end"></span>measured and freed (faded afterwards)</li>
+<li>a bar at the left or right edge continues outside the arrivals shown</li>
+</ul>
+<ol class="st-events"></ol>
+<svg class="st-profile" role="img" aria-label="Memories in use at each arrival of two frames"></svg>
+<p class="caption">What to look at: the two outer check qubits opened in each frame stay open for 55 and 56 arrivals, into the next frame, and wait between the photons they act on. The counter reaches 9 (1 photon, 4 inner and 4 outer check qubits) at 16 of the 30 arrivals of every frame, and the count repeats every frame.</p>
+</section>
 
-<h2>A stream</h2>
-<figure>
-<img src="img/stream.png" alt="Order of operations and qubits alive for a rate one third stream">
-<figcaption>Order of operations for a rate-1/3 stream whose outer checks reach one frame ahead, over inner blocks of 10 photons (each inner block: Z Z on five pairs plus four checks of a five-qubit code; 30 photons per output pair). (a) One frame of 30 photons in the middle of the stream (three inner blocks). Photons arrive one at a time (top row); each is coupled to every open check and then measured and freed in the same step. Each check has its own check qubit, opened at its first photon and measured and freed after its last. Inner checks (blue) stay inside one block of 10 and are open for 2 to 10 arrivals. Two outer stream checks open in every frame and reach into the next frame (open for 55 and 56 arrivals); letters give the Pauli of each coupling inside this frame. (b) Qubits alive on one side at each arrival: the peak of 9 (1 photon, 4 inner and 4 outer check qubits) occurs at 16 of the 30 photons of every frame. Between inner blocks the open outer check qubits (four, or two at the frame end) are held, not kept photons. (c) The count repeats every frame; one output pair per frame. Conditions: 30% loss per photon as a code tolerance, not a delay-line operating point (no storage demonstrated today meets 30% over the hold), perfect gates and measurements; failure per pair 0.627% (95% interval 0.619% to 0.635%), under the 1% target.</figcaption>
-</figure>
-
-<h2>Circuits under projected noise</h2>
-<p>The results above are at perfect gates. The three results below add gate, readout and loading errors to our best circuits (the third is not one-way), concatenated trees of the five-qubit [[5,1,3]] code that Bob unencodes level by level. In all three the gates act between two memories at one node, which has not been demonstrated on an SiV node. Each is the best of the circuits we ran, not of all circuits.</p>
-
-<h3>Gate tolerance</h3>
-<p>At projected gate error 1e-3 and 30% loss, our best circuit, a [[5,1,3]] tree, reaches 1.04 to 1.06%, just above 1% (the 1.04% is not resolved from 1%). It reaches 1% below a gate error of about 9.6e-4, a crossing of point estimates with no interval. At the demonstrated SiV gate error of 6.3e-2 there is a first-order floor of 9.8% for any such one-way circuit, and our simulated circuits give 71 to 75% error per output, where 75% is a random output.</p>
-<p class="conditions">Conditions: 30% erasure (delay-line loss known to Bob) as a code tolerance, not a delay-line operating point; one message from Alice to Bob, no discarding; two-qubit depolarizing error after every two-qubit gate at both nodes, single-qubit gates noiseless; perfect readout and preparation (with readout and preparation error 3e-4 the 1% crossing moves to about 7.4e-4 to 7.5e-4); no false heralds; memory decoherence off; maximum-likelihood decoding of the whole tree; 4 to 6 levels, 625 to 15,625 pairs per output, peak 17 to 25 per node for a sequential schedule (the wait for the arrivals and memory decay not counted); no rate or source limit computed. The demonstrated gate error 6.3e-2 is that of the decoupled CeNOTn gate (93.7%, Stas et al. 2022).</p>
-
-<h3>What the one-way codes require</h3>
-<p>Under projected noise, at 30% erasure with no loading error and no memory dephasing, our one-way codes reach 1% at gate error below about 9.6e-4 with perfect readout, and below about 7.5e-4 with readout error 3e-4. At gate error 1e-3 with perfect readout, a lossless delay line, loading efficiency 1 and loading error 1.5e-4, they sit at about 1% (0.998%, 95% interval 0.957 to 1.039%), not resolved from it. With readout error 3e-4 they level off at about 1.2 to 1.3% at gate error 1e-3, at any loading efficiency. Most of that comes from single gate faults in the top block (about 0.87 points) and from readout (about 0.2 points, 0.15 to 0.28). The limit is the final block's gates and readout, not the loading.</p>
-<p class="conditions">Conditions: [[5,1,3]] unencoding trees of 2 to 6 levels; one message from Alice to Bob, no discarding; two-qubit depolarizing error after every two-qubit gate at both nodes, single-qubit gates noiseless; crossings at 30% erasure, no loading error, memory decoherence off, no false heralds, log-log interpolations of point estimates; the runs at gate error 1e-3 sweep Bob's loading efficiency up to 1 (total erasure 0 means a perfect delay line and perfect loading), memory dephasing time 2.1 s; no memory count and no rate or source limit. The demonstrated SiV gate error, 6.3e-2, is far above these values.</p>
-
-<h3>Error detection on the top block</h3>
-<p>If Bob also uses the four checks of the top block to detect errors, and discards an output when any of them fires, our [[5,1,3]] trees get below 1% at 60 of 120 points under projected noise. At 16 of those 60, the 1- and 2-level trees, they need 1.1 to 4.6 times fewer memories than confirmation followed by entanglement pumping. This scheme is not one-way: Bob sends one message back per output, as confirmation does. The price is acceptance: 0.58 to 0.90 of outputs are kept at 2 to 5 levels with no delay-line loss, and fewer with loss. 1% is reached up to a delay-line loss of 0.15 (4 and 5 levels), 0.10 (3 levels) and 0.05 (1 and 2 levels), and, with this acceptance rule, nowhere at 0.20 or at 30%. Confirmation followed by pumping reaches 1% at all 120 points and needs fewer memories at every passing 3-, 4- and 5-level point.</p>
-<p>These results rest on two requirements: Bob's loading at efficiency 1, and a delay line losing at most 15% over the hold for the deeper trees to reach 1%, at most 5% for the 16 points with fewer memories. No buildable storage we have modelled meets this today; the designed chained cells lose 0.49 to 0.57 at 50 km (assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ).</p>
-<p class="conditions">Conditions: projected gate error 1e-3 (two-qubit depolarizing per side after every two-qubit gate), readout and preparation error 3e-4, loading error 0.056 per side at both nodes, memory dephasing time 2.1 s for held outputs, Alice holding each output for one round trip plus loading. The 120 points are 1 to 5 levels at delay-line loss 0, 0.05, 0.10, 0.15, 0.20 and 0.30, at 50, 100, 150 and 200 km; 15 pass at each distance. Memories are counted at the busier node (Alice) at the 99th percentile, with loading attempts and resets charged alike in both schemes. The comparison uses confirmation followed by two-level pumping or DEJMPS with three rounds, at the same points, noise and delivered rate, within the source rate at all 60 passing points. Gate and decoding times are not modelled.</p>
+<h2>Lifetime and total storage</h2>
+<p>Compare how long the bars last. In the nested code an inner check qubit is held for 2 arrivals and an outer one for 14; in the stream the outer check qubits are held for 55 and 56 arrivals, but one output needs 30 pairs instead of 399. Over the 118 codes we compared, nested codes need the shortest memory lifetime of all code families, about one third of what streams need at 30% loss and 1%. What they use more of is total storage per output, summed over all qubits on one side: about 2.4 times that of streams at 30% loss and 1%.</p>
+<p class="conditions">Conditions: memory dephasing only (no relaxation), simulated directly with the decoder; 1% per pair with memory errors off, plus 0.1 point for memory errors; 118 codes compared, nested codes that keep one qubit; total storage compared at the 1% target only.</p>
 </main>
+<script src="data/codes_nested.js"></script>
+<script src="data/codes_stream.js"></script>
+<script src="js/codes.js"></script>
 </body>
 </html>

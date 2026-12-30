@@ -6,39 +6,68 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Memory wall: memory cost of heralded entanglement with optical delay lines</title>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/memwall.css">
+<script src="https://cdn.plot.ly/plotly-2.3.1.min.js" integrity="sha384-fMkoetP9HZmkz0eGeXFhvE5odTAs2qpzhnVsTVKgymIfX3vMB1AN2bJPdI8FD2So" crossorigin="anonymous" charset="utf-8"></script>
 </head>
 <body>
 <header class="site">
 <p class="title">Memory cost of heralded entanglement with optical delay lines</p>
 <nav aria-label="Pages"><ul>
 <li><a href="index.html">Overview</a></li>
+<li><a href="codes.html">Codes, step by step</a></li>
+<li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
-<li><a href="codes.html">Code families</a></li>
+<li><a href="performance.html">Codes under noise</a></li>
 <li><a href="memory-wall.html" aria-current="page">Memory wall</a></li>
 </ul></nav>
 </header>
-<main>
+<main class="wide">
 <h1>Memory wall</h1>
-<p class="status-note">A first result on a question we are now studying, from theory only (no simulation). The form of the bound holds within our model; the constant is open.</p>
+<p class="status-note">A first result, from theory only (no simulation). The form of the bound holds within our model; the constant is open; it lies between 1/2 and 1/q.</p>
+
+<section class="component" aria-labelledby="mwTitle">
+<h2 id="mwTitle">Where memory must grow with the round trip</h2>
+<div class="controls">
+<div class="slider">
+<label for="qSlider"><b>Loss of Bob's photons after the herald, q</b>: <output id="qOut">0.30</output></label>
+<input type="range" id="qSlider" min="0" max="49" step="1" value="30">
+<span class="range-ends">0 to 0.49; our schemes were run at 0, 0.05, 0.10 and 0.15</span>
+</div>
+<div class="slider">
+<label for="rwSlider"><b>Pairs offered per round trip, r w</b>: <output id="rwOut">1,000</output></label>
+<input type="range" id="rwSlider" min="0" max="60" step="1" value="30">
+<span class="range-ends">1 to 1,000,000; about 1,000 for our trees at 100 km</span>
+</div>
+<label class="sel">Distance of our points <select id="mwKm"><option value="50">50 km</option><option value="100" selected>100 km</option><option value="150">150 km</option><option value="200">200 km</option></select></label>
+</div>
+<div class="cards" aria-live="polite">
+<div class="card"><p class="card-label">One-way threshold at 1%</p><p class="card-value" id="mwThr"></p><p class="card-sub" id="mwThrSub"></p></div>
+<div class="card"><p class="card-label">Lower bound on memory at the top rate</p><p class="card-value" id="mwTop"></p><p class="card-sub" id="mwTopSub"></p></div>
+<div class="card"><p class="card-label">Bob announces survivors</p><p class="card-value" id="mwFlag"></p><p class="card-sub" id="mwFlagSub"></p></div>
+</div>
+<div id="mwChart" class="chart tall" role="img" aria-label="Alice's memory per pair offered per round trip as a function of outputs per heralded pair, with the region where memory must grow with the round trip shaded and our schemes plotted"></div>
+<p class="caption">Left of the one-way threshold memory need not grow with the round trip; between the threshold and the top rate x = 1 &minus; q every protocol in the model needs at least the black curve, which scales with r w; rates right of x = 1 &minus; q are out of reach for every protocol in the model. Move q up to see the wall appear (above about q = 0.16 at 1%) and widen. Our schemes sit far left of the threshold. <span id="mwPointNote"></span></p>
+<p class="conditions">The lines come from the model and are not data. At output error 1% (1 &minus; 2c = 0.8067) the bound is y &ge; (1/2)[0.8067 x &minus; (1 &minus; 2q)]<sup>+</sup>, with y = M/(r w) and x = R<sub>out</sub>/r; rates above x = 1 &minus; q are out of reach in the model. At q = 0.30 the wall is positive from x = 0.496 to 0.7 and at most 0.082. Points: Bob's loading 1 and a delay line losing at most the stated q (both requirements; no buildable storage we have modelled meets this today), Alice's loading 0.423; projected gate error 1e-3 (gates between memories at one node, not demonstrated on an SiV node), readout and preparation error 3e-4, loading error 0.056 per side, memory dephasing time 2.1 s; the trees' heralded rate 1e6 pairs per s at 50 and 100 km and lower at 150 and 200 km (source limit); every point reaches 1% (upper end of the 95% interval). Blue: our [[5,1,3]] trees with error detection on the top block (digits are levels); Bob sends a discard message when a check fires and Alice holds each output for one round trip. Orange: delay line with confirmation followed by pumping or DEJMPS, run at the same delivered output rate as each tree. Each marker is the 99th percentile at Alice, the busier node, which also counts loading attempts and resets and so is at least the long-run mean; the tick below it is a lower bound on the long-run mean.</p>
+<noscript><p class="noscript">The interactive component needs JavaScript. The statement is below.</p></noscript>
+</section>
 
 <h2>Statement</h2>
 <div class="statement">
-<p>Consider a fixed Bell-pair source at Bob. Alice loads her photon and heralds it; Bob's half waits in a passive buffer and is loaded after the herald. Bob's loss after Alice's herald, with probability q, is flagged only at Bob. Classical messages take a time τ each way, and w = 2τ + t<sub>L</sub>, where t<sub>L</sub> is the loading time. Let r be the rate of Alice's heralds, so that the one-way rate is r(1 − 2q). Memory is everything Alice holds after her herald, delay lines included, counted in qubits as a long-run mean; passive optical storage before the herald, such as our delay line at Bob, is not counted, and its loss enters through q. In this model, for small output error ε, any protocol that delivers more than the one-way rate, more precisely more than r(1 − 2q)/(1 − 2c(ε)), needs Alice's mean memory to grow with the round trip: each extra output per second costs at least (1 − 2c)w/2 of memory, about 0.40 w at ε = 1%, where 1 − 2c = 0.807, c(ε) being a factor set by the output error ε. The bound holds for every protocol of local operations and classical communication in the model, with any number of rounds, adaptive choices and classical messages in either direction. Writing the least memory as κ · w · (R<sub>out</sub> − r(1 − 2q)) for q below 1/2 and small ε, the constant κ lies between 1/2 and 1/q (3.3 at q = 0.30); for single-round block protocols a separate analysis gives κ at least 2. Closing this gap is open.</p>
+<p>Consider a fixed Bell-pair source at Bob. Alice loads her photon and heralds it; Bob's half waits in a passive buffer and is loaded after the herald. Bob's loss after Alice's herald, with probability q, is flagged only at Bob. Classical messages take a time τ each way, and w = 2τ + t<sub>L</sub>, where t<sub>L</sub> is the loading time. Let r be the rate of Alice's heralds, so that the one-way rate is r(1 &minus; 2q). Memory is everything Alice holds after her herald, delay lines included, counted in qubits as a long-run mean; passive optical storage before the herald, such as our delay line at Bob, is not counted, and its loss enters through q. In this model, for small output error ε, any protocol that delivers more than the one-way rate, more precisely more than r(1 &minus; 2q)/(1 &minus; 2c(ε)), needs Alice's mean memory to grow with the round trip: each extra output per second costs at least (1 &minus; 2c)w/2 of memory, about 0.40 w at ε = 1%, where 1 &minus; 2c = 0.807, c(ε) being a factor set by the output error ε. The bound holds for every protocol of local operations and classical communication in the model, with any number of rounds, adaptive choices and classical messages in either direction. Writing the least memory as κ · w · (R<sub>out</sub> &minus; r(1 &minus; 2q)) for q below 1/2 and small ε, the constant κ lies between 1/2 and 1/q (3.3 at q = 0.30); for single-round block protocols a separate analysis gives κ at least 2. Closing this gap is open.</p>
 </div>
 <p class="conditions">Scope: the bounds are on long-run means and first order in the output error ε. They do not cover unflagged errors such as false heralds and dark counts, or detection that disturbs the qubit. We have not done a wider literature search. Leung, Lim and Shor bound back-assisted erasure capacity with free memory and no latency; Promponas et al. give rate at most memory over delay for tree distillation, with no one-way threshold.</p>
 
 <h2>What it means</h2>
 <p>The intuition is expected: if Alice has to wait for news from Bob, she has to store something while she waits. What the result adds is that no protocol in the model gets around it, including coherent retransmission and partial or compressed feedback, and that the threshold is the one-way rate. Below that rate memory need not grow with the delay.</p>
-<p>One simple protocol shows the scale of the bound. If Bob announces which pairs survived and Alice keeps the survivors, the rate is r(1 − q), but Alice cannot learn a flag before the round trip w, so she holds every half for about w and her memory is at least r·w. At that rate the bound asks for at least q·r·w/2. The factor 2/q between the two (6.7 at q = 0.30) is the gap between this protocol and the bound; it does not say which of them is far from the least memory.</p>
+<p>One simple protocol shows the scale of the bound. If Bob announces which pairs survived and Alice keeps the survivors, the rate is r(1 &minus; q), but Alice cannot learn a flag before the round trip w, so she holds every half for about w and her memory is at least r·w. At that rate the bound asks for at least q·r·w/2 (q at most 1/2, output error going to 0; at 1% the bound is lower). The factor 2/q between the two (6.7 at q = 0.30) is the gap between this protocol and the bound; it does not say which of them is far from the least memory.</p>
 
 <h2>Where our schemes sit</h2>
-<figure>
-<img src="img/memory_wall.png" alt="Alice's memory per pair offered per round trip as a function of outputs per heralded pair, with the one-way limits and the wall for q = 0.30">
-<figcaption>Where our schemes sit relative to the memory wall. The horizontal axis is R<sub>out</sub>/r, outputs delivered per heralded pair; the vertical axis is Alice's counted memory per pair offered per round trip, M<sub>A</sub>/(r w), with w = 2τ + t<sub>L</sub> (one-way classical delay τ, loading time t<sub>L</sub> = 1 µs). The lines come from the model and are not data. At output error 1% (1 − 2c = 0.8067) the bound requires y ≥ (1/2)[0.8067 x − (1 − 2q)]<sup>+</sup>. For q = 0 and q = 0.15 this is zero at every rate the model can reach (x up to 1 − q), so no wall curve appears for them; the dotted curve is the wall for q = 0.30, positive from x = 0.496 to 0.7 and at most 0.082. Vertical lines mark the one-way limit x = 1 − 2q for q = 0, 0.15 and 0.3; to the left of each, memory that grows with w is not required. The line y = 1 is one protocol, not a bound: Alice keeps every heralded pair until Bob's flag arrives, so M<sub>A</sub> = r w. Points: 100 km of fiber, delay-line loss 0 (q = 0); Bob's loading 1 and a lossless delay line (both requirements; no buildable storage we have modelled meets the second today), Alice's loading 0.423; projected gate error 1e-3 (gates between memories at one node, not demonstrated on an SiV node), readout and preparation error 3e-4, loading error 0.056 per side, memory dephasing time 2.1 s; the trees' heralded rate 1e6 pairs per s; every point reaches 1% (upper end of the 95% interval). Circles: our [[5,1,3]] trees with error detection on the top block, 1 to 5 levels (digits); Bob sends a discard message when a check fires and Alice holds each output for one round trip. Squares: delay line with confirmation followed by pumping, run at the same delivered output rate as the tree with the same digit; its x, 0.118, does not depend on that rate. Each marker is the 99th percentile at Alice, the busier node, which also counts loading attempts and resets and so is at least the long-run mean; the tick below it is a lower bound on the long-run mean.</figcaption>
-</figure>
-<p>Both of our schemes run far below the one-way threshold, at about 0.1 outputs per heralded pair or less, so the wall does not bind them. In our runs our trees with detection deliver 0.00017 to 0.112 outputs per heralded pair (1 to 5 levels), and confirmation followed by pumping at the same output rates delivers 0.074 to 0.118, while the one-way threshold at 1%, (1 − 2q)/0.8067, is 0.87 to 1.24 for these losses. The part of their memory that grows with the round trip comes from feedback chosen for other reasons: the trees discard outputs with gate faults, and confirmation waits for Bob's answer by design. The wall would bind a scheme that tries to deliver more than about (1 − 2q)/0.8067 outputs per heralded pair; neither of ours comes near that.</p>
+<p>Both of our schemes run far below the one-way threshold, at about 0.1 outputs per heralded pair or less, so the wall does not bind them. In our runs our trees with detection deliver 0.00017 to 0.112 outputs per heralded pair (1 to 5 levels), and confirmation followed by pumping at the same output rates delivers 0.074 to 0.118, while the one-way threshold at 1%, (1 &minus; 2q)/0.8067, is 0.87 to 1.24 for these losses. The part of their memory that grows with the round trip comes from feedback chosen for other reasons: the trees discard outputs with gate faults, and confirmation waits for Bob's answer by design. The wall would bind a scheme that tries to deliver more than about (1 &minus; 2q)/0.8067 outputs per heralded pair; neither of ours comes near that.</p>
 <p class="conditions">Runs: projected gate error 1e-3, readout error 3e-4, loading error 0.056 per side, memory dephasing time 2.1 s, Bob's loading 1 and delay-line loss at most 0.15 as requirements, Alice's loading 0.423, 50 to 200 km, every point at 1%.</p>
 </main>
+<script src="data/memwall_points.js"></script>
+<script src="js/common.js"></script>
+<script src="js/memwall.js"></script>
 </body>
 </html>
