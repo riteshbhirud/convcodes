@@ -26,6 +26,7 @@
 </header>
 <main class="wide">
 <h1>Codes under noise</h1>
+<p class="status-note"><b>Fiber loss:</b> Fiber loss is assumed at 0.2 dB/km. The converter we use works at 1350 nm, where fiber loss is about 0.3 dB/km; updated numbers with matched assumptions are in progress.</p>
 <p>Under gate and readout noise our lowest-error one-way circuits are [[5,1,3]] trees: blocks of the five-qubit code nested inside each other, read out one level at a time. Here they run under projected gate, readout and loading noise. With error detection on the top block, Bob discards an output when one of the top block's four checks fires and tells Alice, so that version is not one-way: Alice holds each output for one round trip.</p>
 
 <section class="component" aria-labelledby="perfTitle">
