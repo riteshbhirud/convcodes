@@ -25,6 +25,7 @@
 </header>
 <main class="wide">
 <h1>Codes, step by step</h1>
+<p class="status-note"><b>Fiber loss:</b> Fiber loss is assumed at 0.2 dB/km. The converter we use works at 1350 nm, where fiber loss is about 0.3 dB/km; updated numbers with matched assumptions are in progress.</p>
 <p>Bob's photons come out of the delay line one at a time, and a code corrects the ones lost on the way. Each check of the code has its own check qubit, opened at the check's first photon and measured and freed after its last. An arriving photon is coupled to the checks that act on it and then measured at once. The two step-throughs below follow this schedule as our simulator runs it. Counts are for one side; both sides hold the same number.</p>
 <noscript><p class="noscript">The step-throughs need JavaScript.</p></noscript>
 

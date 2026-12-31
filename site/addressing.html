@@ -26,6 +26,7 @@
 </header>
 <main class="wide">
 <h1>Addressing cost of optically interfaced memories</h1>
+<p class="status-note"><b>Fiber loss:</b> Fiber loss is assumed at 0.2 dB/km. The converter we use works at 1350 nm, where fiber loss is about 0.3 dB/km; updated numbers with matched assumptions are in progress.</p>
 <p>The memory counts on the other pages do not include what it takes to address the memories. If every memory has its own optical interface, a photon reaches one of N memories through a network of switches, and each switch loses light. With the reflection-based loading of the demonstrated SiV heralding (Bhaskar et al. 2020) and one herald setup per node, the photon passes the network twice, once in and once out. This page puts measured switch losses into a simple model and recomputes the one-way comparison at 171 km.</p>
 <div class="statement">
 <p><b>Model.</b> A node with N memories sits behind a tree of 1&times;2 switches of depth d(N) = &lceil;log<sub>2</sub> N&rceil;. With a loss of L<sub>s</sub> dB per layer and n passes per load the tree transmits T(N) = 10<sup>&minus;n d(N) L<sub>s</sub>/10</sup>. This log-tree form is the one used for multiplexed single-photon sources by Bonneau et al. (2015) and in the appendix of the ZALM paper (Chen et al. 2023, App. D); a single-stage 1&times;N interposer has a constant loss per pass instead. Applying it to our comparisons, the two-pass case and the hybrid below are our modelling.</p>
