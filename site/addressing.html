@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Addressing cost: memory cost of heralded entanglement with optical delay lines</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="css/panels.css">
+<script src="https://cdn.plot.ly/plotly-2.3.1.min.js" integrity="sha384-fMkoetP9HZmkz0eGeXFhvE5odTAs2qpzhnVsTVKgymIfX3vMB1AN2bJPdI8FD2So" crossorigin="anonymous" charset="utf-8"></script>
+</head>
+<body>
+<header class="site">
+<p class="title">Memory cost of heralded entanglement with optical delay lines</p>
+<nav aria-label="Pages"><ul>
+<li><a href="index.html">Overview</a></li>
+<li><a href="codes.html">Codes, step by step</a></li>
+<li><a href="timeline.html">Protocol timeline</a></li>
+<li><a href="storage.html">Storage requirement</a></li>
+<li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="addressing.html" aria-current="page">Addressing cost</a></li>
+<li><a href="performance.html">Codes under noise</a></li>
+<li><a href="mixed-noise.html">Loss and Pauli noise</a></li>
+<li><a href="memory-wall.html">Memory wall</a></li>
+</ul></nav>
+</header>
+<main class="wide">
+<h1>Addressing cost of optically interfaced memories</h1>
+<p>The memory counts on the other pages do not include what it takes to address the memories. If every memory has its own optical interface, a photon reaches one of N memories through a network of switches, and each switch loses light. With the reflection-based loading of the demonstrated SiV heralding (Bhaskar et al. 2020) and one herald setup per node, the photon passes the network twice, once in and once out. This page puts measured switch losses into a simple model and recomputes the one-way comparison at 171 km.</p>
+<div class="statement">
+<p><b>Model.</b> A node with N memories sits behind a tree of 1&times;2 switches of depth d(N) = &lceil;log<sub>2</sub> N&rceil;. With a loss of L<sub>s</sub> dB per layer and n passes per load the tree transmits T(N) = 10<sup>&minus;n d(N) L<sub>s</sub>/10</sup>. This log-tree form is the one used for multiplexed single-photon sources by Bonneau et al. (2015) and in the appendix of the ZALM paper (Chen et al. 2023, App. D); a single-stage 1&times;N interposer has a constant loss per pass instead. Applying it to our comparisons, the two-pass case and the hybrid below are our modelling.</p>
+<p>The tree multiplies the loading efficiency of every memory behind it. Alice loads before commitment, so her tree costs only source rate. Bob loads after commitment, so his tree adds flagged loss and uses part of the 30% that the delay line may lose. A multiplexing node loads with efficiency T, so its mean count grows roughly as 1/T and its source need as 1/T<sup>2</sup>; its depth depends on its count, so we take the fixed point (the count with its own tree).</p>
+</div>
+
+<section class="component" aria-labelledby="adTitle">
+<h2 id="adTitle">The one-way comparison at 171 km with a switch tree at every node</h2>
+<div class="controls">
+<label class="sel">Switching network <select id="adKind"><option value="tree" selected>binary switch tree</option><option value="single">single-stage 1&times;N interposer</option></select></label>
+<label class="sel">Passes per load <select id="adPass"><option value="2" selected>2 (one herald setup per node)</option><option value="1">1 (a herald setup at every memory)</option></select></label>
+<div class="slider">
+<label for="adLs"><b id="adLsLabel">Loss per switch layer, per pass</b>: <output id="adLsOut" for="adLs"></output></label>
+<input type="range" id="adLs" min="0" max="0.5" step="0.001" value="0.057">
+<span class="presets"><button type="button" data-ls="0.057" data-kind="tree">0.057 dB, bulk router</button><button type="button" data-ls="0.2" data-kind="tree">0.2 dB, silicon</button><button type="button" data-ls="0.4" data-kind="tree">0.4 dB, thin-film LiNbO&#8323;</button><button type="button" data-ls="0.8" data-kind="single">0.8 dB single stage</button><button type="button" data-ls="0" data-kind="tree">no switch loss</button></span>
+</div>
+<label class="sel">Transfer time to a storage memory (hybrid) <select id="adTtr"><option value="10" selected>10 &micro;s</option><option value="100">100 &micro;s</option></select></label>
+</div>
+<div class="cards" aria-live="polite">
+<div class="card"><p class="card-label">Ours (one-way codes)</p><p class="card-value" id="adOurs"></p><p class="card-sub" id="adOursSub"></p></div>
+<div class="card"><p class="card-label">Multiplexing, same output rate</p><p class="card-value" id="adMux"></p><p class="card-sub" id="adMuxSub"></p></div>
+<div class="card"><p class="card-label">Multiplexing / ours</p><p class="card-value" id="adRatio"></p><p class="card-sub" id="adRatioSub"></p></div>
+<div class="card"><p class="card-label">Bob's mirrors may lose at most</p><p class="card-value" id="adBob"></p><p class="card-sub" id="adBobSub"></p></div>
+</div>
+<div class="readbox" aria-live="polite"><p id="adReduced"></p><p><b>Hybrid.</b> <span id="adHyb"></span></p></div>
+<div id="adChart" class="chart" role="img" aria-label="Multiplexing memories divided by ours at 171 km as a function of the switch loss, for one and two passes"></div>
+<p class="caption">Move the switch loss and watch the ratio. Counted in memories, the tree widens the gap, because multiplexing has the deeper tree and its count grows as 1/T. Where the line is dotted multiplexing needs more pairs than its source gives at this output rate, so the comparison is not valid there. The cost falls on Bob's storage instead: with the bulk router and two passes his mirrors must lose at most 0.59 ppm per reflection, not 1.31 ppm, and no storage meets 1.31 ppm today. <span id="adRefs">Dotted vertical lines: 0.057 dB (bulk electro-optic router), 0.2 dB (silicon switch assumed by ZALM) and 0.4 dB (thin-film LiNbO&#8323; switch), from the papers below.</span></p>
+<p class="conditions">Conditions: the comparison with memory lifetimes of at most 10 s, within the source rate, at 171 km, ours 81 memories and multiplexing 8,331 with no switch loss (ratio 102.9), if the delay line loses at most 30% over the hold (a requirement; 1.549 dB, of which 0.104 dB go to 1% coupling and one 0.06 dB switch, leaving 1.45 dB for 38 chained cells of 6,678 reflections), conversion 0.18, Alice's loading 0.423, Bob's loading 1 as a requirement, multiplexing at loading 1, perfect gates and readout, the 7-pair stream on our fastest projected neutral-atom setting (16 operations at once; gate 0.13 µs, readout 10 µs, loading 1 µs, reset 30 µs; only the readout time is demonstrated (99.960% in 10 µs with <sup>87</sup>Rb atoms in a fiber cavity, Grinkemeyer et al. 2024, in an apparatus without Rydberg gates); the gate time is assumed (the parallel Rydberg gates of Evered et al. 2023 take about 0.26 µs); the loading and reset times and the 16 operations at once are also assumed; the point combines SiV conversion and loading values with neutral-atom operation times; no single platform has all of them), error at most 1% with memory dephasing off and at most 1.1% with it on, 99th percentile at the busier node, source rate at most 7.45e9 pairs per s (ZALM's assumed rate; no 737 nm/telecom pair source has been demonstrated). Bob's tree is given the depth of the busier node's 81 memories (an upper bound). Reset 30 &micro;s, loading 1 &micro;s. Hybrid: the interfaced memories in use have mean a (t<sub>L</sub> + t<sub>R</sub> + &eta;<sub>L</sub> t<sub>tr</sub>) at a photons per second, sized by the Poisson 99th percentile; the transfer between memories in different SiVs has not been demonstrated and its time is an assumption. Chip and fiber coupling are left out.</p>
+<noscript><p class="noscript">The interactive component needs JavaScript. The checked values: with the 0.057 dB router and two passes, multiplexing needs 12,158 memories (ratio 150.1) and Bob's mirrors may lose at most 0.59 ppm.</p></noscript>
+</section>
+
+<h2>Switch losses from the literature</h2>
+<table class="data text">
+<thead><tr><th scope="col">switch</th><th scope="col">loss per switch</th><th scope="col">wavelength</th><th scope="col">speed</th><th scope="col">source</th></tr></thead>
+<tbody>
+<tr><td>bulk electro-optic router, free space</td><td>0.057 dB</td><td>1550 to 1570 nm</td><td>3.3 ns rise</td><td>Wang et al. 2025</td></tr>
+<tr><td>thin-film LiNbO&#8323; switch, on chip</td><td>0.4 dB</td><td>not stated (V&pi; at 730 nm)</td><td>kHz and MHz shown</td><td>Assumpcao et al. 2024</td></tr>
+<tr><td>silicon switch, assumed by ZALM</td><td>about 0.2 dB</td><td>not stated</td><td>not stated</td><td>Chen et al. 2023, App. D</td></tr>
+<tr><td>silicon photonic MEMS, on chip</td><td>0.12 to 0.4 dB (off), 0.54 to 0.76 dB (on)</td><td>1420 to 1600 nm (measured)</td><td>1.2 to 3.5 &micro;s</td><td>Hu et al. 2023</td></tr>
+<tr><td>commercial 16&times;16 MEMS, single stage</td><td>below 0.8 dB in total</td><td>1550 nm</td><td>not stated</td><td>Konteli et al. 2026</td></tr>
+</tbody>
+<caption>Our memory photons are at 737 nm when they reach the memories, so the tree would sit at 737 nm; the closest value we found is the 0.4 dB thin-film switch. The 0.057 dB router is a telecom value, and coupling each of its outputs into fiber costs another 0.41 dB. ZALM attributes its 0.2 dB per switch to a silicon photonics platform paper in which we did not find a switch loss. The electro-optic switches rise in ns, but the repetition rates shown are about 1 MHz, below the 10<sup>7</sup> to 10<sup>8</sup> photons per second that reach a multiplexing or ZALM node. MEMS switches are too slow.</caption>
+</table>
+
+<h2>The delay line compared with ZALM, 50 to 100 km</h2>
+<p>Here both architectures load SiVs at the demonstrated 0.423 at both nodes, so the tree multiplies 0.423 at every node. Without a tree the delay line with confirmation needs fewer memories than ZALM from 50 to about 100 km with both architectures within their source rate, by 4.25 to 6.45 times. We reran that comparison with each node's efficiency set to 0.423 T and each tree's depth set by its own count.</p>
+<table class="data">
+<thead><tr><th scope="col">switch, passes</th><th scope="col">delay line, 80 km</th><th scope="col">ZALM, 80 km</th><th scope="col">with both architectures within their source rate: km, factor</th></tr></thead>
+<tbody>
+<tr><td>none</td><td>2,980</td><td>15,622</td><td>50 to 100, 4.25 to 6.45</td></tr>
+<tr><td>0.057 dB, 2</td><td>3,839</td><td>24,598</td><td>50 to 85, 5.08 to 6.72</td></tr>
+<tr><td>0.057 dB, 2, with retrieval</td><td>5,311</td><td>38,516</td><td>50 to 75, 5.74 to 6.77</td></tr>
+<tr><td>0.057 dB, 1</td><td>3,378</td><td>19,539</td><td>50 to 90, 4.64 to 6.40</td></tr>
+<tr><td>0.2 dB, 2</td><td>7,816</td><td>114,371</td><td>none</td></tr>
+<tr><td>0.2 dB, 1</td><td>4,711</td><td>37,378</td><td>50 to 70, 6.10 to 6.84</td></tr>
+<tr><td>0.4 dB, 2</td><td>43,590</td><td>23,995,922</td><td>none</td></tr>
+<tr><td>single stage 0.8 dB, 2</td><td>4,383</td><td>23,871</td><td>50 to 85, 4.45 to 5.73</td></tr>
+</tbody>
+<caption>Memories at the busier node, 1% target, factor = ZALM over the delay line, fiber grid every 5 km from 50 km. Retrieval: one more pass per node for the delivered pair. Conditions: projected gate error 1.25e-3, perfect readout, memory dephasing time 2.1 s, passive chained cells of the Shiina et al. design (8.17 ppm per reflection, 1% per joint, assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ), conversion 0.18 in both, SiV loading 0.423 at both nodes, error at most 1% with memory dephasing off and 1.1% with it on, each architecture with the best of DEJMPS recurrence, entanglement pumping or the scheme of Gu et al. at each point, 99th percentile at the busier node.</caption>
+</table>
+<p>The factor grows, because ZALM's tree is deeper and every ZALM memory waits for a photon that has passed the partner's tree; the range shrinks, because the tree lowers every node's loading and both sources run out sooner. With 0.2 dB per layer and two passes ZALM is over its source at every fiber distance. With the hybrid and the 0.057 dB router (10 &micro;s transfer) ZALM needs 12.7 times more interfaced memories than the delay line at 80 km (5,259 per node, compared with 414 at Alice; 9.5 at 50 km, 16.0 at 100 km), more than the 6.5 times more memories of that run (23,118 and 3,533), because a ZALM node sees far more photons (about 1.7e8 per second at 80 km, compared with 1.3e7 at Alice and 1.2e6 at Bob).</p>
+
+<h2>Is the hybrid a fairer baseline?</h2>
+<p>In part. What grows badly with the memory count is the optical interface and its routing, not the storage qubit, and ZALM already maps its electron spin to a nuclear spin for storage. But the hybrid rests on a transfer between memories in different SiVs that no experiment we have read has shown, so we give it next to the plain baseline, not in its place. Counted in interfaced memories the answer depends on the comparison: at 171 km the interface ratio (13.6 to 22.5 without and 21.2 to 32.1 with multiplexing's own switch loss, over the two transfer times with the 0.057 dB router) is much smaller than the memory ratio (102.9 with no tree, 150.1 with the same tree), so the hybrid narrows our advantage; in the comparison with ZALM it widens the delay line's.</p>
+
+<h2>What the ZALM paper assumes</h2>
+<p>ZALM (Chen et al. 2023) gives every memory its own optical interface: the receiver routes the photon through a 1&times;N switching array to a bank of diamond nanocavities, each with an optically active electron spin, and the storage qubit sits in the same SiV. Its rate calculation counts about 0.8 dB for a single-layer interposer, which does not grow with N and is counted once although the reflected photon passes it again; its appendix shows the log tree with 0.2 dB per layer. In its own rate model one memory accepts photons at a time; our multiplexing baseline lets every free memory accept, so our count for ZALM is not the count of the paper's own model.</p>
+<p class="conditions">Open: our own count at the lower rate the source allows with Alice's tree is not recomputed; chip and fiber coupling are left out; no switch with ns switching and a loss near the bulk telecom value has been found at 737 nm.</p>
+</main>
+<script src="data/addressing_points.js"></script>
+<script src="js/common.js"></script>
+<script src="js/addressing.js"></script>
+</body>
+</html>

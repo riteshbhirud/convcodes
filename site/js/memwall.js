@@ -111,7 +111,29 @@ if (typeof document !== 'undefined') {
         return { xref: 'x', yref: 'y', x: a.x, y: Math.log10(30), xanchor: a.xanchor, yanchor: 'middle', text: a.text, textangle: a.textangle || 0,
           showarrow: false, font: { size: 12, color: '#1a1a1a' } };
       });
-      l.legend.y = -0.22;
+      // direct labels on the lines and point groups (no legend)
+      l.showlegend = false;
+      l.annotations.push({ xref: 'x', yref: 'y', x: Math.log10(1.6e-4), y: 0, xanchor: 'left', yanchor: 'bottom', yshift: 3,
+        text: 'Bob announces survivors, M = r w (one protocol)', showarrow: false, font: { size: 12, color: '#4a4a4a' } });
+      if (thr < top) {
+        var cw = MemwallModel.curve(Q, 120), yEnd = cw.y[cw.y.length - 1];
+        if (yEnd > 1e-4) {
+          l.annotations.push({ xref: 'x', yref: 'y', x: Math.log10(cw.x[cw.x.length - 1]), y: Math.log10(yEnd), xanchor: 'right', yanchor: 'top', xshift: -6, yshift: -4,
+            text: 'lower bound (the wall)', showarrow: false, font: { size: 12, color: '#1a1a1a' } });
+        }
+      }
+      if (onGrid && sel.length) {
+        [['tree', OI.blue, 'our [[5,1,3]] trees with detection<br>(numbers: levels)'], ['conf', OI.orange, 'confirmation plus pumping']].forEach(function (g, gi) {
+          var xs = sel.map(function (p) { return p[g[0] + '_x']; }), ys = sel.map(function (p) { return p[g[0] + '_high']; });
+          var i0 = xs.indexOf(Math.min.apply(null, xs));
+          // trees: below the lowest tick of the leftmost point; confirmation: to the left of its points
+          l.annotations.push(gi === 0
+            ? { xref: 'x', yref: 'y', x: Math.log10(xs[i0]), y: Math.log10(sel[i0][g[0] + '_low']), xanchor: 'left', yanchor: 'top', xshift: -4, yshift: -6, text: g[2], align: 'left',
+                showarrow: false, font: { size: 12, color: labelColour(g[1]) } }
+            : { xref: 'x', yref: 'y', x: Math.log10(xs[i0]), y: Math.log10(ys[i0]), xanchor: 'right', yanchor: 'top', xshift: -10, yshift: -4, text: g[2], align: 'right',
+                showarrow: false, font: { size: 12, color: labelColour(g[1]) } });
+        });
+      }
       Plotly.react('mwChart', traces, l, PLOT_CONFIG);
     }
     [qS, rwS, kmSel].forEach(function (el) { el.addEventListener('input', render); el.addEventListener('change', render); });

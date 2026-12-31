@@ -3,7 +3,7 @@
 var DelayModel = (function () {
   var SCHEME = { pump: 'two-level entanglement pumping', dejmps: 'DEJMPS' };
   var CONVTXT = { '0.18': 'conversion 0.18 in both', '0.30': 'conversion 0.30 in both', '0.5': 'conversion 0.50 in both', 'none': 'no conversion in either' };
-  /* Range statements, one per conversion efficiency (sheet wording). */
+  /* Range statements, one per conversion efficiency. */
   var SUMMARY = {
     '0.18': 'At conversion 0.18 the delay line needs fewer memories at every distance shown, 50 to 100 km, by 4.25 to 6.45 times; from 105 km ZALM is over its source rate.',
     '0.30': 'At conversion 0.30 the delay line needs fewer from 50 to about 110 km, by 2.61 to 4.33 times.',
@@ -64,7 +64,7 @@ if (typeof document !== 'undefined') {
           DelayModel.fmtInt(r[key]) + ' memories at the busier node (99th percentile)',
           'ZALM count / delay-line count: ' + r.ratio.toFixed(2),
           'distillation: ' + (DelayModel.SCHEME[sch] || sch),
-          '1% per pair plus 0.1 point for memory decoherence; projected gate error 1.25e-3; memory dephasing time 2.1 s',
+          'error at most 1% per pair with memory dephasing off and 1.1% with it on; projected gate error 1.25e-3; memory dephasing time 2.1 s',
           'both within the source rate (ZALM\'s assumed 7.45e9 pairs per s)'].join('<br>');
       }
       var traces = [
@@ -80,11 +80,16 @@ if (typeof document !== 'undefined') {
         };
       });
       var l = baseLayout('distance (km)', 'memories at the busier node');
-      l.xaxis.range = [45, 140];
+      // the axis spans the computed distances within the source rate at this conversion
+      l.xaxis.range = [pts[0].km - 5, pts[pts.length - 1].km + 5];
+      l.margin.r = 200;
       l.xaxis.dtick = 10;
       l.yaxis.type = 'log'; l.yaxis.range = [Math.log10(800), Math.log10(50000)];
       l.yaxis.tickvals = [1000, 3000, 10000, 30000]; l.yaxis.ticktext = ['1,000', '3,000', '10,000', '30,000'];
       l.shapes = [{ type: 'line', xref: 'x', x0: sel.km, x1: sel.km, yref: 'paper', y0: 0, y1: 1, line: { color: OI.grey, width: 1 } }];
+      var last = pts[pts.length - 1];
+      directLabels(l, [{ x: last.km, y: Math.log10(last.delay), text: 'delay line with confirmation', color: OI.blue, xshift: 10 },
+        { x: last.km, y: Math.log10(last.zalm), text: 'ZALM', color: OI.vermillion, xshift: 10 }]);
       Plotly.react('demoChart', traces, l, PLOT_CONFIG);
     }
 

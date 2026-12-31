@@ -1,7 +1,7 @@
 /* Generated from data/performance_grid.json. */
 window.PERFORMANCE_GRID = [
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -16,7 +16,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -31,7 +31,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -46,7 +46,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -61,7 +61,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -76,7 +76,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -91,7 +91,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -106,7 +106,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -121,7 +121,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -136,7 +136,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -151,7 +151,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -166,7 +166,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -181,7 +181,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -196,7 +196,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -211,7 +211,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -226,7 +226,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -241,7 +241,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -256,7 +256,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -271,7 +271,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -286,7 +286,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -301,7 +301,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -316,7 +316,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -331,7 +331,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -346,7 +346,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -361,7 +361,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -376,7 +376,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -391,7 +391,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -406,7 +406,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -421,7 +421,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -436,7 +436,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -451,7 +451,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -466,7 +466,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -481,7 +481,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -496,7 +496,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -511,7 +511,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -526,7 +526,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -541,7 +541,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -556,7 +556,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -571,7 +571,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -586,7 +586,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -601,7 +601,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -616,7 +616,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -631,7 +631,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -646,7 +646,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -661,7 +661,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -676,7 +676,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -691,7 +691,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -706,7 +706,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -721,7 +721,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -736,7 +736,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -751,7 +751,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -766,7 +766,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -781,7 +781,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -796,7 +796,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -811,7 +811,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -826,7 +826,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -841,7 +841,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -856,7 +856,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -871,7 +871,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -886,7 +886,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -901,7 +901,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -916,7 +916,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -931,7 +931,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -946,7 +946,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -961,7 +961,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -976,7 +976,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -991,7 +991,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1006,7 +1006,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1021,7 +1021,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1036,7 +1036,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1051,7 +1051,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1066,7 +1066,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1081,7 +1081,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1096,7 +1096,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1111,7 +1111,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1126,7 +1126,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1141,7 +1141,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1156,7 +1156,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1171,7 +1171,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1186,7 +1186,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1201,7 +1201,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1216,7 +1216,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1231,7 +1231,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1246,7 +1246,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1261,7 +1261,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1276,7 +1276,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1291,7 +1291,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1306,7 +1306,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1321,7 +1321,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1336,7 +1336,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1351,7 +1351,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1366,7 +1366,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1381,7 +1381,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1396,7 +1396,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1411,7 +1411,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1426,7 +1426,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1441,7 +1441,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1456,7 +1456,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1471,7 +1471,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1486,7 +1486,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1501,7 +1501,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1516,7 +1516,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1531,7 +1531,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1546,7 +1546,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1561,7 +1561,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1576,7 +1576,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1591,7 +1591,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1606,7 +1606,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1621,7 +1621,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1636,7 +1636,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1651,7 +1651,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1666,7 +1666,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1681,7 +1681,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1696,7 +1696,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1711,7 +1711,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1726,7 +1726,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1741,7 +1741,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1756,7 +1756,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1771,7 +1771,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1786,7 +1786,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1801,7 +1801,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1816,7 +1816,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1831,7 +1831,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1846,7 +1846,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1861,7 +1861,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1876,7 +1876,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1891,7 +1891,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1906,7 +1906,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1921,7 +1921,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1936,7 +1936,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1951,7 +1951,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1966,7 +1966,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1981,7 +1981,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -1996,7 +1996,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2011,7 +2011,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2026,7 +2026,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2041,7 +2041,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2056,7 +2056,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2071,7 +2071,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2086,7 +2086,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2101,7 +2101,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2116,7 +2116,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2131,7 +2131,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2146,7 +2146,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2161,7 +2161,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2176,7 +2176,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2191,7 +2191,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2206,7 +2206,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2221,7 +2221,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2236,7 +2236,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2251,7 +2251,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2266,7 +2266,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2281,7 +2281,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2296,7 +2296,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2311,7 +2311,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2326,7 +2326,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2341,7 +2341,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2356,7 +2356,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2371,7 +2371,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2386,7 +2386,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2401,7 +2401,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2416,7 +2416,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2431,7 +2431,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2446,7 +2446,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2461,7 +2461,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2476,7 +2476,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2491,7 +2491,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2506,7 +2506,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2521,7 +2521,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2536,7 +2536,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2551,7 +2551,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2566,7 +2566,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2581,7 +2581,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2596,7 +2596,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2611,7 +2611,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2626,7 +2626,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2641,7 +2641,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2656,7 +2656,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2671,7 +2671,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2686,7 +2686,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2701,7 +2701,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2716,7 +2716,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2731,7 +2731,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2746,7 +2746,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2761,7 +2761,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2776,7 +2776,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2791,7 +2791,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2806,7 +2806,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2821,7 +2821,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2836,7 +2836,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2851,7 +2851,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2866,7 +2866,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2881,7 +2881,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2896,7 +2896,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2911,7 +2911,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2926,7 +2926,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2941,7 +2941,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2956,7 +2956,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2971,7 +2971,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -2986,7 +2986,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3001,7 +3001,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3016,7 +3016,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3031,7 +3031,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3046,7 +3046,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3061,7 +3061,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3076,7 +3076,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3091,7 +3091,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3106,7 +3106,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3121,7 +3121,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3136,7 +3136,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3151,7 +3151,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3166,7 +3166,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3181,7 +3181,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3196,7 +3196,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3211,7 +3211,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3226,7 +3226,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3241,7 +3241,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3256,7 +3256,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3271,7 +3271,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3286,7 +3286,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3301,7 +3301,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3316,7 +3316,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3331,7 +3331,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3346,7 +3346,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3361,7 +3361,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3376,7 +3376,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3391,7 +3391,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3406,7 +3406,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3421,7 +3421,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3436,7 +3436,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3451,7 +3451,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3466,7 +3466,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3481,7 +3481,7 @@ window.PERFORMANCE_GRID = [
   "n": 400000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3496,7 +3496,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3511,7 +3511,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3526,7 +3526,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3541,7 +3541,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3556,7 +3556,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3571,7 +3571,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3586,7 +3586,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c6",
+  "set": "detection",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.056,
@@ -3601,7 +3601,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3616,7 +3616,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3631,7 +3631,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3646,7 +3646,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3661,7 +3661,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3676,7 +3676,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3691,7 +3691,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3706,7 +3706,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3721,7 +3721,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3736,7 +3736,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3751,7 +3751,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3766,7 +3766,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.01,
@@ -3781,7 +3781,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3796,7 +3796,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3811,7 +3811,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3826,7 +3826,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3841,7 +3841,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3856,7 +3856,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3871,7 +3871,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3886,7 +3886,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3901,7 +3901,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3916,7 +3916,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3931,7 +3931,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3946,7 +3946,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.001,
@@ -3961,7 +3961,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -3976,7 +3976,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -3991,7 +3991,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4006,7 +4006,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4021,7 +4021,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4036,7 +4036,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4051,7 +4051,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4066,7 +4066,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4081,7 +4081,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4096,7 +4096,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4111,7 +4111,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4126,7 +4126,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.00015,
@@ -4141,7 +4141,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4156,7 +4156,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4171,7 +4171,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4186,7 +4186,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4201,7 +4201,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4216,7 +4216,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4231,7 +4231,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4246,7 +4246,7 @@ window.PERFORMANCE_GRID = [
   "n": 200000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4261,7 +4261,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4276,7 +4276,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4291,7 +4291,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4306,7 +4306,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4321,7 +4321,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4336,7 +4336,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4351,7 +4351,7 @@ window.PERFORMANCE_GRID = [
   "n": 100000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4366,7 +4366,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4381,7 +4381,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4396,7 +4396,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4411,7 +4411,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4426,7 +4426,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4441,7 +4441,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4456,7 +4456,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4471,7 +4471,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4486,7 +4486,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4501,7 +4501,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4516,7 +4516,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4531,7 +4531,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4546,7 +4546,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c3",
+  "set": "loading_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.00015,
@@ -4561,7 +4561,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 1e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -4576,7 +4576,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 3e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -4591,7 +4591,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0001,
   "readout": 0.0,
   "loading": 0.0,
@@ -4606,7 +4606,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0003,
   "readout": 0.0,
   "loading": 0.0,
@@ -4621,7 +4621,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0,
   "loading": 0.0,
@@ -4636,7 +4636,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0,
   "loading": 0.0,
@@ -4651,7 +4651,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.0,
@@ -4666,7 +4666,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0015,
   "readout": 0.0,
   "loading": 0.0,
@@ -4681,7 +4681,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.002,
   "readout": 0.0,
   "loading": 0.0,
@@ -4696,7 +4696,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.003,
   "readout": 0.0,
   "loading": 0.0,
@@ -4711,7 +4711,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.005,
   "readout": 0.0,
   "loading": 0.0,
@@ -4726,7 +4726,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.01,
   "readout": 0.0,
   "loading": 0.0,
@@ -4741,7 +4741,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.02,
   "readout": 0.0,
   "loading": 0.0,
@@ -4756,7 +4756,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.063,
   "readout": 0.0,
   "loading": 0.0,
@@ -4771,7 +4771,7 @@ window.PERFORMANCE_GRID = [
   "n": 40000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 1e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -4786,7 +4786,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 3e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -4801,7 +4801,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0001,
   "readout": 0.0,
   "loading": 0.0,
@@ -4816,7 +4816,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0003,
   "readout": 0.0,
   "loading": 0.0,
@@ -4831,7 +4831,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0,
   "loading": 0.0,
@@ -4846,7 +4846,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0,
   "loading": 0.0,
@@ -4861,7 +4861,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.0,
@@ -4876,7 +4876,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0015,
   "readout": 0.0,
   "loading": 0.0,
@@ -4891,7 +4891,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.002,
   "readout": 0.0,
   "loading": 0.0,
@@ -4906,7 +4906,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.003,
   "readout": 0.0,
   "loading": 0.0,
@@ -4921,7 +4921,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.005,
   "readout": 0.0,
   "loading": 0.0,
@@ -4936,7 +4936,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.01,
   "readout": 0.0,
   "loading": 0.0,
@@ -4951,7 +4951,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.02,
   "readout": 0.0,
   "loading": 0.0,
@@ -4966,7 +4966,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.063,
   "readout": 0.0,
   "loading": 0.0,
@@ -4981,7 +4981,7 @@ window.PERFORMANCE_GRID = [
   "n": 60000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 1e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -4996,7 +4996,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 3e-05,
   "readout": 0.0,
   "loading": 0.0,
@@ -5011,7 +5011,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0001,
   "readout": 0.0,
   "loading": 0.0,
@@ -5026,7 +5026,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0003,
   "readout": 0.0,
   "loading": 0.0,
@@ -5041,7 +5041,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0,
   "loading": 0.0,
@@ -5056,7 +5056,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0,
   "loading": 0.0,
@@ -5071,7 +5071,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.0,
@@ -5086,7 +5086,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0015,
   "readout": 0.0,
   "loading": 0.0,
@@ -5101,7 +5101,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.002,
   "readout": 0.0,
   "loading": 0.0,
@@ -5116,7 +5116,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.003,
   "readout": 0.0,
   "loading": 0.0,
@@ -5131,7 +5131,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.005,
   "readout": 0.0,
   "loading": 0.0,
@@ -5146,7 +5146,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.01,
   "readout": 0.0,
   "loading": 0.0,
@@ -5161,7 +5161,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.02,
   "readout": 0.0,
   "loading": 0.0,
@@ -5176,7 +5176,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.063,
   "readout": 0.0,
   "loading": 0.0,
@@ -5191,7 +5191,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0001,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5206,7 +5206,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5221,7 +5221,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5236,7 +5236,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5251,7 +5251,7 @@ window.PERFORMANCE_GRID = [
   "n": 80000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0003,
   "readout": 0.0,
   "loading": 0.0,
@@ -5266,7 +5266,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0,
   "loading": 0.0,
@@ -5281,7 +5281,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0,
   "loading": 0.0,
@@ -5296,7 +5296,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.0,
@@ -5311,7 +5311,7 @@ window.PERFORMANCE_GRID = [
   "n": 120000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0015,
   "readout": 0.0,
   "loading": 0.0,
@@ -5326,7 +5326,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.002,
   "readout": 0.0,
   "loading": 0.0,
@@ -5341,7 +5341,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.003,
   "readout": 0.0,
   "loading": 0.0,
@@ -5356,7 +5356,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.063,
   "readout": 0.0,
   "loading": 0.0,
@@ -5371,7 +5371,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0001,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5386,7 +5386,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0005,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5401,7 +5401,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.0007,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5416,7 +5416,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0003,
   "loading": 0.0,
@@ -5431,7 +5431,7 @@ window.PERFORMANCE_GRID = [
   "n": 20000
  },
  {
-  "set": "c77",
+  "set": "gate_scan",
   "gate": 0.001,
   "readout": 0.0,
   "loading": 0.0,

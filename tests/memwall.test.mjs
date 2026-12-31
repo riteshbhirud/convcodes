@@ -1,4 +1,4 @@
-// Memory wall: the formula reproduces the numbers of the figure caption and the sheets; the points equal the figure's data.
+// Memory wall: the formula reproduces the numbers of the figure caption and the stated values; the points equal the figure's data.
 // Optional: RAW_ROOT=<folder holding the run outputs> also compares the points with the figure data and the run rows.
 import path from 'node:path';
 import { check, eq, done, loadData, loadScript, readCsv } from './_load.mjs';

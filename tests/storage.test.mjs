@@ -8,7 +8,7 @@ import path from 'path';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const require = createRequire(import.meta.url);
 const { StorageModel: S, stFmt } = require(path.join(here, '..', 'site', 'js', 'storage.js'));
-const CK = JSON.parse(readFileSync(path.join(here, '..', 'site', 'data', 'storage_checkpoints.json'), 'utf8'));
+const CK = JSON.parse(readFileSync(path.join(here, '..', 'tests', 'fixtures', 'storage_checkpoints.json'), 'utf8'));
 const TG = JSON.parse(readFileSync(path.join(here, '..', 'site', 'data', 'storage_targets.json'), 'utf8'));
 
 let n = 0, bad = 0;
@@ -30,8 +30,8 @@ function same(fileStr, mine, what) {
 function eqInt(a, b, what) { n++; if (a !== b) { bad++; fails.push(`${what}: file ${a}, model ${b}`); } }
 
 function allowed(rec) {
-  if (rec.set === 'p30') return S.L30;
-  if (rec.set === 'p50') return S.L50;
+  if (rec.set === 'budget30') return S.L30;
+  if (rec.set === 'oneway50') return S.L50;
   return rec.L_db === null ? null : Number(rec.L_db);
 }
 
@@ -74,36 +74,36 @@ const nReq = n - nSpacing;
 
 // 3. values as quoted in the text, at the text's rounding (display function of the page)
 const q = (x, d, set, joint, want, what) => {
-  const L = set === 'p30' ? S.L30 : set === 'p50' ? S.L50 : (set.find ? null : set);
+  const L = set === 'budget30' ? S.L30 : set === 'oneway50' ? S.L50 : (set.find ? null : set);
   const k = S.geometry(x, d).cells;
   const got = stFmt(S.rMax(L, k, joint));
   n++;
   if (got !== want) { bad++; fails.push(`quoted ${what}: text ${want}, page ${got}`); }
 };
-q(171, 2.033, 'p30', 0, '1.31', '171 km lossless joints');
-q(100, 2.033, 'p30', 0, '2.27', '100 km lossless joints');
-q(170, 2.033, 'p30', 0, '1.35', '170 km lossless joints');
-q(175, 2.033, 'p30', 0, '1.28', '175 km lossless joints');
-q(200, 2.033, 'p30', 0, '1.13', '200 km lossless joints');
-q(232, 2.033, 'p30', 0, '0.98', '232 km lossless joints');
-q(300, 2.033, 'p30', 0, '0.76', '300 km lossless joints');
-q(171, 1.0, 'p30', 0, '0.66', '171 km, 1 m');
-q(171, 5.0, 'p30', 0, '3.11', '171 km, 5 m');
-q(171, 10.0, 'p30', 0, '6.23', '171 km, 10 m');
-q(171, 20.0, 'p30', 0, '12.5', '171 km, 20 m');
-q(171, 50.0, 'p30', 0, '24.9', '171 km, 50 m');
-q(171, 1.0, 'p50', 0, '1.32', 'one-way line 171 km, 1 m');
-q(171, 2.033, 'p50', 0, '2.64', 'one-way line 171 km, 2.033 m');
-q(171, 50.0, 'p50', 0, '50.1', 'one-way line 171 km, 50 m');
-q(100, 2.033, 'p30', 1, '0.76', '30% at 100 km, 1% joints');
-q(150, 2.033, 'p30', 1, '0.005', '30% at 150 km, 1% joints');
-q(171, 3.0, 'p30', 1, '0.41', '30% at 171 km, 3 m, 1% joints');
-q(171, 5.0, 'p30', 1, '1.61', '30% at 171 km, 5 m, 1% joints');
-q(171, 20.0, 'p30', 1, '10.95', '30% at 171 km, 20 m, 1% joints');
-q(100, 2.033, 'p50', 1, '3.05', 'one-way line 100 km, 1% joints');
-q(150, 2.033, 'p50', 1, '1.53', 'one-way line 150 km, 1% joints');
-q(200, 2.033, 'p50', 1, '0.77', 'one-way line 200 km, 1% joints');
-q(250, 2.033, 'p50', 1, '0.32', 'one-way line 250 km, 1% joints');
+q(171, 2.033, 'budget30', 0, '1.31', '171 km lossless joints');
+q(100, 2.033, 'budget30', 0, '2.27', '100 km lossless joints');
+q(170, 2.033, 'budget30', 0, '1.35', '170 km lossless joints');
+q(175, 2.033, 'budget30', 0, '1.28', '175 km lossless joints');
+q(200, 2.033, 'budget30', 0, '1.13', '200 km lossless joints');
+q(232, 2.033, 'budget30', 0, '0.98', '232 km lossless joints');
+q(300, 2.033, 'budget30', 0, '0.76', '300 km lossless joints');
+q(171, 1.0, 'budget30', 0, '0.66', '171 km, 1 m');
+q(171, 5.0, 'budget30', 0, '3.11', '171 km, 5 m');
+q(171, 10.0, 'budget30', 0, '6.23', '171 km, 10 m');
+q(171, 20.0, 'budget30', 0, '12.5', '171 km, 20 m');
+q(171, 50.0, 'budget30', 0, '24.9', '171 km, 50 m');
+q(171, 1.0, 'oneway50', 0, '1.32', 'one-way line 171 km, 1 m');
+q(171, 2.033, 'oneway50', 0, '2.64', 'one-way line 171 km, 2.033 m');
+q(171, 50.0, 'oneway50', 0, '50.1', 'one-way line 171 km, 50 m');
+q(100, 2.033, 'budget30', 1, '0.76', '30% at 100 km, 1% joints');
+q(150, 2.033, 'budget30', 1, '0.005', '30% at 150 km, 1% joints');
+q(171, 3.0, 'budget30', 1, '0.41', '30% at 171 km, 3 m, 1% joints');
+q(171, 5.0, 'budget30', 1, '1.61', '30% at 171 km, 5 m, 1% joints');
+q(171, 20.0, 'budget30', 1, '10.95', '30% at 171 km, 20 m, 1% joints');
+q(100, 2.033, 'oneway50', 1, '3.05', 'one-way line 100 km, 1% joints');
+q(150, 2.033, 'oneway50', 1, '1.53', 'one-way line 150 km, 1% joints');
+q(200, 2.033, 'oneway50', 1, '0.77', 'one-way line 200 km, 1% joints');
+q(250, 2.033, 'oneway50', 1, '0.32', 'one-way line 250 km, 1% joints');
 // 10 times target at 1% per joint (the 1.5 to 5 ppm range at 75 to 100 km)
 const tgt = (x) => TG.designed.find((p) => p.x_km === x).L_db;
 q(70, 2.033, tgt(70), 1, '0.53', '10 times at 70 km, 1% joints');
@@ -123,8 +123,8 @@ for (const [x, k] of [[100, 22], [170, 37], [175, 39], [232, 51]]) { n++; if (S.
 for (const p of TG.designed.concat(TG.grid)) { n++; if (p.L_db !== null && Math.abs(p.L_db * 1e4 - Math.round(p.L_db * 1e4)) > 1e-6) { bad++; fails.push('target value not at 4 decimals'); } }
 
 // 10 times target on the page equals the extracted file rows (designed: requirements.csv rows; grid: spacing_table.csv rows), and the .js wrapper equals the .json
-for (const p of TG.designed) { n++; const r = CK.requirements.find((c) => c.set === 'x10' && c.x_km === p.x_km); if (!r || (r.L_db === null ? p.L_db !== null : Number(r.L_db) !== p.L_db)) { bad++; fails.push(`10 times target ${p.x_km} km: page ${p.L_db}, file ${r && r.L_db}`); } }
-for (const p of TG.grid) { n++; const r = CK.spacing.find((c) => c.set === 'x10' && c.x_km === p.x_km && c.d_m === p.d_m); if (!r || (r.L_db === null ? p.L_db !== null : Number(r.L_db) !== p.L_db)) { bad++; fails.push(`10 times target ${p.x_km} km ${p.d_m} m: page ${p.L_db}, file ${r && r.L_db}`); } }
+for (const p of TG.designed) { n++; const r = CK.requirements.find((c) => c.set === 'target10' && c.x_km === p.x_km); if (!r || (r.L_db === null ? p.L_db !== null : Number(r.L_db) !== p.L_db)) { bad++; fails.push(`10 times target ${p.x_km} km: page ${p.L_db}, file ${r && r.L_db}`); } }
+for (const p of TG.grid) { n++; const r = CK.spacing.find((c) => c.set === 'target10' && c.x_km === p.x_km && c.d_m === p.d_m); if (!r || (r.L_db === null ? p.L_db !== null : Number(r.L_db) !== p.L_db)) { bad++; fails.push(`10 times target ${p.x_km} km ${p.d_m} m: page ${p.L_db}, file ${r && r.L_db}`); } }
 { n++; const src = readFileSync(path.join(here, '..', 'site', 'data', 'storage_targets.js'), 'utf8'); const w = {}; new Function('window', src)(w); if (JSON.stringify(w.STORAGE_TARGETS) !== JSON.stringify(TG)) { bad++; fails.push('storage_targets.js differs from storage_targets.json'); } }
 
 console.log(`storage: ${n - bad} of ${n} comparisons pass (spacing scan ${nSpacing}, storage target ${nReq}, quoted ${n - nSpacing - nReq})`);

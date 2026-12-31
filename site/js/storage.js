@@ -57,8 +57,8 @@ if (typeof document !== 'undefined') {
   (function () {
     var S = StorageModel;
     var T = window.STORAGE_TARGETS;
-    var COL = { line: '#0072B2', p30: '#009E73', p50: '#CC79A7', x10: '#D55E00', ref: '#7a7a7a', now: '#000000' };
-    var DASH = { p30: 'solid', p50: 'dash', x10: 'dashdot' };
+    var COL = { line: '#0072B2', budget30: '#009E73', oneway50: '#CC79A7', target10: '#D55E00', ref: '#7a7a7a', now: '#000000' };
+    var DASH = { budget30: 'solid', oneway50: 'dash', target10: 'dashdot' };
     var JL = 'assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ';
     var REFS = [
       { ppm: 1.6, short: 'Rempe et al., 1.6 ppm', long: '1.6 ppm, lowest mirror loss we have found reported (Rempe et al. 1992, 852 nm, 4 mm cavity)' },
@@ -166,10 +166,10 @@ if (typeof document !== 'undefined') {
       var lay = layout('Mirror loss per reflection (ppm)', 'Total loss over the hold (dB)', 'log', [-1, Math.log(300) / Math.LN10], [-1.2, top]);
       lay.xaxis.tickvals = [0.1, 0.3, 1, 3, 10, 30, 100, 300];
       lay.xaxis.ticktext = ['0.1', '0.3', '1', '3', '10', '30', '100', '300'];
-      var lines = [hLine(S.L30, 'p30', '30% over the hold, 1.55 dB', false, true), hLine(S.L50, 'p50', 'one-way 50% line, 3.01 dB', false, false)];
+      var lines = [hLine(S.L30, 'budget30', '30% over the hold, 1.55 dB', false, true), hLine(S.L50, 'oneway50', 'one-way 50% line, 3.01 dB', false, false)];
       var tg = target10(state.x, d);
       if (tg.known && tg.L !== null) {
-        lines.push(hLine(tg.L, 'x10', '10 times fewer memories than ZALM at ' + state.x + ' km, ' + fmtDb(tg.L) + ' dB', false, false, 0.47));
+        lines.push(hLine(tg.L, 'target10', '10 times fewer memories than ZALM at ' + state.x + ' km, ' + fmtDb(tg.L) + ' dB', false, false, 0.47));
       }
       lines.forEach(function (l) { lay.shapes.push(l.shape); lay.annotations.push(l.ann); });
       REFS.forEach(function (r, j) {
@@ -193,7 +193,7 @@ if (typeof document !== 'undefined') {
       var top = Math.log(Math.max(10, ys[ys.length - 1]) * 1.6) / Math.LN10;
       var lay = layout('Distance (km)', 'Total loss over the hold (dB)', 'linear', [45, 305], [-1.2, top]);
       lay.margin.t = 16;
-      [hLine(S.L30, 'p30', '30% over the hold, 1.55 dB', true, false), hLine(S.L50, 'p50', 'one-way 50% line, 3.01 dB', true, false)].forEach(function (l) {
+      [hLine(S.L30, 'budget30', '30% over the hold, 1.55 dB', true, false), hLine(S.L50, 'oneway50', 'one-way 50% line, 3.01 dB', true, false)].forEach(function (l) {
         lay.shapes.push(l.shape); lay.annotations.push(l.ann);
       });
       var pts = targetPoints(d);
@@ -201,7 +201,7 @@ if (typeof document !== 'undefined') {
         { x: xs, y: ys, mode: 'lines', line: { color: COL.line, width: 2.2, shape: 'hv' },
           hovertemplate: '%{x} km: %{y:.3g} dB over the hold at ' + stFmt(state.ppm) + ' ppm, ' + stFmt(state.joint) + '% per joint<extra></extra>' },
         { x: pts.map(function (p) { return p.x_km; }), y: pts.map(function (p) { return p.L_db; }), mode: 'markers',
-          marker: { color: COL.x10, size: 9, symbol: 'circle' },
+          marker: { color: COL.target10, size: 9, symbol: 'circle' },
           hovertemplate: '10 times fewer memories than ZALM: at most %{y:.2f} dB over the hold at %{x} km, ' + d + ' m spacing<extra></extra>' },
         { x: [state.x], y: [state.cur.total], mode: 'markers', marker: { color: COL.now, size: 10 },
           hovertemplate: 'current setting: %{x} km, %{y:.3g} dB<extra></extra>' }
@@ -209,7 +209,7 @@ if (typeof document !== 'undefined') {
       if (pts.length) {
         var last = pts[pts.length - 1];
         lay.annotations.push({ x: last.x_km, y: Math.log(last.L_db) / Math.LN10, xanchor: 'left', yanchor: 'middle', xshift: 8,
-          text: '10 times fewer memories than ZALM', showarrow: false, font: { size: 12.5, color: COL.x10 } });
+          text: '10 times fewer memories than ZALM', showarrow: false, font: { size: 12.5, color: COL.target10 } });
       }
       Plotly.react('stDistance', traces, lay, { displayModeBar: false, responsive: true });
     }

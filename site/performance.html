@@ -18,13 +18,15 @@
 <li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="addressing.html">Addressing cost</a></li>
 <li><a href="performance.html" aria-current="page">Codes under noise</a></li>
+<li><a href="mixed-noise.html">Loss and Pauli noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
 <main class="wide">
 <h1>Codes under noise</h1>
-<p>Our best one-way circuits are [[5,1,3]] trees: blocks of the five-qubit code nested inside each other, read out one level at a time. Here they run under projected gate, readout and loading noise. With error detection on the top block, Bob discards an output when one of the top block's four checks fires and tells Alice, so that version is not one-way: Alice holds each output for one round trip.</p>
+<p>Under gate and readout noise our lowest-error one-way circuits are [[5,1,3]] trees: blocks of the five-qubit code nested inside each other, read out one level at a time. Here they run under projected gate, readout and loading noise. With error detection on the top block, Bob discards an output when one of the top block's four checks fires and tells Alice, so that version is not one-way: Alice holds each output for one round trip.</p>
 
 <section class="component" aria-labelledby="perfTitle">
 <h2 id="perfTitle">Output error at one noise setting</h2>
@@ -49,7 +51,8 @@
 <h2>What the simulations show</h2>
 <ul>
 <li>Under projected noise, at 30% erasure with no loading error and no memory dephasing, our one-way codes reach 1% at gate error below about 9.6e-4 with perfect readout, and below about 7.5e-4 with readout 3e-4. At gate error 1e-3 with perfect readout, a lossless delay line, loading efficiency 1 and loading error 1.5e-4, they sit at about 1% (0.998%, 95% interval 0.957 to 1.039%), not resolved from it. With readout 3e-4 they level off at about 1.2 to 1.3% at 1e-3, at any loading efficiency. Most of that comes from single gate faults in the top block (about 0.87 points) and from readout (about 0.2 points, 0.15 to 0.28). <span class="conditions">(The crossings are interpolations of point estimates, with no interval.)</span></li>
-<li>With error detection on the top block, our [[5,1,3]] trees get below 1% at 60 of 120 points (1 to 5 levels, delay-line loss 0 to 0.30, at 50, 100, 150 and 200 km) under projected noise (gate error 1e-3, readout and preparation 3e-4, loading error 0.056 per side, memory dephasing time 2.1 s, Alice holding each output for one round trip). 1% is reached up to a delay-line loss of 0.15 (4 and 5 levels), 0.10 (3 levels) and 0.05 (1 and 2 levels), and, with this acceptance rule, nowhere at 0.20 or at 30%. The price is acceptance: 0.58 to 0.90 of outputs are kept at 2 to 5 levels with no delay-line loss, fewer with loss. These results hold if the delay line loses at most 15% and Bob's loading is 1, both requirements; no buildable storage we have modelled meets this today.</li>
+<li>With error detection on the top block, our [[5,1,3]] trees get below 1% at 60 of 120 points (1 to 5 levels, delay-line loss 0 to 0.30, at 50, 100, 150 and 200 km) under projected noise (gate error 1e-3, readout and preparation 3e-4, loading error 0.056 per side, memory dephasing time 2.1 s, Alice holding each output for one round trip). 1% is reached up to a delay-line loss of 0.15 (4 and 5 levels), 0.10 (3 levels) and 0.05 (1 and 2 levels), and, with this acceptance rule, nowhere at 0.20 or at 30%. The price is acceptance: 0.58 to 0.90 of outputs are kept at 2 to 5 levels with no delay-line loss, fewer with loss. These results hold if the delay line loses at most 15% and Bob's loading is 1, both requirements; no demonstrated storage meets this today.</li>
+<li>The codes behind the memory comparisons are not these trees. At gate error 1e-4 none of the three codes we ran at circuit level (the three-level nested code, [[25,1,9]] and [[125,1,27]]) reaches 1% at 30% loss, even with no unflagged error, so the memory comparisons hold at perfect gates and readout. <span class="conditions">(30% loss as a code tolerance; perfect readout or readout 3e-4.)</span></li>
 <li>At the demonstrated SiV gate error (6.3e-2, the 93.7% gate of Stas et al. 2022) there is a first-order floor of 9.8% for any one-way circuit whose kept pair's last operation at each node is a two-qubit gate; our simulated circuits give 71 to 75%, where 75% is a random output. <span class="conditions">(30% loss as a code tolerance, perfect readout, no loading error, no memory dephasing.)</span></li>
 </ul>
 </main>

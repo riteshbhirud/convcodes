@@ -43,10 +43,10 @@ var PerfModel = (function () {
     }).sort(function (a, b) { return a.levels - b.levels; });
   }
 
-  /* Percent as the sheets round it: three significant figures for the c6 set; otherwise three decimals below 2%, two below 10%, one above. */
+  /* Percent rounding: three significant figures for the detection set; otherwise three decimals below 2%, two below 10%, one above. */
   function fmtPct(v, set) {
     var p = 100 * v;
-    if (set === 'c6') { return p.toPrecision(3); }
+    if (set === 'detection') { return p.toPrecision(3); }
     if (p < 2) { return p.toFixed(3); }
     if (p < 10) { return p.toFixed(2); }
     return p.toFixed(1);
@@ -172,9 +172,12 @@ if (typeof document !== 'undefined') {
         document.getElementById('perfChart').textContent = 'The plotting library did not load; the table below does not need it.';
         return;
       }
-      var traces = [];
-      [[nod, false, OI.vermillion, 'without detection'], [det, true, OI.blue, 'with detection on the top block (kept outputs)']].forEach(function (a) {
+      var traces = [], labels = [], maxL = 1;
+      [[nod, false, OI.vermillion, 'without detection'], [det, true, OI.blue, 'with detection on the top block<br>(kept outputs)']].forEach(function (a) {
         if (!a[0].length) { return; }
+        var lastP = a[0][a[0].length - 1];
+        maxL = Math.max(maxL, lastP.levels);
+        labels.push({ x: lastP.levels + (a[1] ? 0.08 : -0.08), y: Math.log10(100 * lastP.err), text: a[3], color: a[2] });
         traces.push({
           x: a[0].map(function (p) { return p.levels + (a[1] ? 0.08 : -0.08); }),
           y: a[0].map(function (p) { return 100 * p.err; }),
@@ -187,9 +190,12 @@ if (typeof document !== 'undefined') {
       var l = baseLayout('levels of the [[5,1,3]] tree', 'output error per pair (%)');
       l.yaxis.type = 'log'; l.yaxis.range = [Math.log10(0.005), Math.log10(100)];
       l.yaxis.tickvals = [0.01, 0.1, 1, 10, 100]; l.yaxis.ticktext = ['0.01', '0.1', '1', '10', '100'];
-      l.xaxis.range = [0.5, 6.5]; l.xaxis.tickvals = [1, 2, 3, 4, 5, 6];
+      // the axis ends at the deepest tree simulated at this setting
+      l.xaxis.range = [0.5, maxL + 0.5]; l.xaxis.tickvals = [1, 2, 3, 4, 5, 6].filter(function (v) { return v <= maxL; });
+      l.margin.r = 230;
       l.shapes = [{ type: 'line', xref: 'paper', x0: 0, x1: 1, yref: 'y', y0: 1, y1: 1, line: { color: OI.grey, width: 1.2, dash: 'dash' } }];
-      l.annotations = [{ xref: 'paper', x: 0.995, xanchor: 'right', yref: 'y', y: 0, yanchor: 'bottom', text: '1% per pair', showarrow: false, font: { size: 12, color: '#4a4a4a' } }];
+      l.annotations = [{ xref: 'paper', x: 0.01, xanchor: 'left', yref: 'y', y: 0, yanchor: 'bottom', text: '1% per pair', showarrow: false, font: { size: 12, color: '#4a4a4a' } }];
+      directLabels(l, labels.map(function (b) { return Object.assign(b, { xshift: 14 }); }));
       Plotly.react('perfChart', traces, l, PLOT_CONFIG);
     }
     render();

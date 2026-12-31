@@ -125,7 +125,7 @@ if (typeof document !== 'undefined') {
         g.append('line').attr('class', 'tl-mem').attr('x1', xs(mm.x) + off).attr('x2', xs(mm.x) + off)
           .attr('y1', ys(mm.t0)).attr('y2', ys(t1)).attr('stroke', COL.mem)
           .append('title').text(mm.who + "'s memory holds its qubit " + ms(mm.wait) + ' ms');
-        var label = (mm.who === 'Alice' && p.s.id === 'conf' ? 'held ' + ms(mm.wait - ev.tLoad) + ' ms + t_L' : 'held ' + ms(mm.wait) + ' ms');
+        var label = (mm.who === 'Alice' && p.s.id === 'conf' ? 'held ' + ms(mm.wait - ev.tLoad) + ' ms + Bob\'s load time' : 'held ' + ms(mm.wait) + ' ms');
         var atBob = mm.x !== 0;
         g.append('text').attr('class', 'tl-lab tl-memlab').attr('x', atBob ? xs(mm.x) + (bobRight ? 8 : 4 + off) : xs(mm.x) - 4)
           .attr('y', ys(t1) + (atBob ? 32 : 16))
@@ -141,14 +141,14 @@ if (typeof document !== 'undefined') {
       var h = TM.holdMs(state.x), tl = TM.P.t_load_us;
       var rows = [
         ['Bob\'s photon waits in the delay line for', 'no delay line', ms(h) + ' ms', ms(h) + ' ms'],
-        ['Alice\'s memory holds her qubit for', ms(h / 2) + ' ms, until Bob\'s herald arrives', ms(h) + ' ms + t_L, until Bob\'s answer arrives', 'as long as her code\'s checks run; no reply from Bob, so not set by the distance'],
+        ['Alice\'s memory holds her qubit for', ms(h / 2) + ' ms, until Bob\'s herald arrives', ms(h) + ' ms + t<sub>L</sub>, until Bob\'s answer arrives', 'as long as her code\'s checks run; no reply from Bob, so not set by the distance'],
         ['Bob\'s memory holds his qubit for', ms(h / 2) + ' ms, until Alice\'s herald arrives', ms(h / 2) + ' ms, until Alice has his answer, so both know the pair is kept', 'until Alice\'s check outcomes arrive, a time set by the code, not by the distance']
       ];
       var html = '<table class="tl-table"><thead><tr><th scope="col">At ' + state.x + ' km</th>' +
         SCHEMES.map(function (s) { return '<th scope="col">' + s.title + '</th>'; }).join('') + '</tr></thead><tbody>' +
         rows.map(function (r) { return '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td><td>' + r[2] + '</td><td>' + r[3] + '</td></tr>'; }).join('') +
         '</tbody></table><p class="conditions">Light time only: ' + ms(h) + ' ms = 2 × ' + state.x + ' km × 1.5 / c, with no detector or processing time added. ' +
-        't_L is Bob\'s load time, ' + tl + ' µs in our model, too short to see at this scale.</p>';
+        't<sub>L</sub> is Bob\'s load time, ' + tl + ' µs in our model, too short to see at this scale.</p>';
       $('tlReadout').innerHTML = html;
     }
 

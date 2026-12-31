@@ -50,3 +50,24 @@ function referenceLines(xmin, xmax) {
   });
   return { shapes: shapes, annotations: annotations };
 }
+
+/* Text colour for a direct label: the series colour, darkened where the colour itself is too light to read as text. */
+function labelColour(c) {
+  return { '#E69F00': '#9a6400', '#F0E442': '#7a7000', '#56B4E9': '#1f6f9e', '#009E73': '#006e50' }[c] || c;
+}
+
+/* Direct labels at given points (x in axis units, y in axis units: log10 for a log axis), pushed apart vertically
+   so that no two are closer than 16 px. The legend is switched off. */
+function directLabels(layout, items, heightPx) {
+  var h = heightPx || 450, m = layout.margin, px = Math.max(100, h - m.t - m.b);
+  var rg = layout.yaxis.range, gap = 16 * (rg[1] - rg[0]) / px;
+  var its = items.map(function (it) { return Object.assign({}, it); }).sort(function (a, b) { return a.y - b.y; });
+  for (var i = 1; i < its.length; i++) { if (its[i].y - its[i - 1].y < gap) { its[i].y = its[i - 1].y + gap; } }
+  var over = its.length ? its[its.length - 1].y - (rg[1] - gap / 2) : 0;
+  if (over > 0) { its.forEach(function (it) { it.y -= over; }); }
+  layout.showlegend = false;
+  layout.annotations = (layout.annotations || []).concat(its.map(function (it) {
+    return { xref: 'x', yref: 'y', x: it.x, y: it.y, xanchor: it.xanchor || 'left', yanchor: 'middle', xshift: it.xshift === undefined ? 8 : it.xshift,
+      text: it.text, showarrow: false, align: 'left', font: { size: 12.5, color: labelColour(it.color) } };
+  }));
+}

@@ -1,4 +1,4 @@
-// Delay line and ZALM: the component shows only computed distances within the source rate, with the sheet values.
+// Delay line and ZALM: the component shows only computed distances within the source rate, with the stated values.
 // Optional: RAW_ROOT=<folder holding the run outputs> also compares every point with the raw rows.
 import path from 'node:path';
 import { check, eq, done, loadData, loadScript, readCsv } from './_load.mjs';
@@ -7,7 +7,7 @@ const data = loadData('delay_points', 'DELAY_POINTS');
 const M = loadScript('delay.js').DelayModel;
 const at = (c, km) => M.view(data, c, data[c].findIndex((r) => r.km === km));
 
-// Sheet values (conversion 0.18, design D2, busier node).
+// Stated values (conversion 0.18, the source design of the main comparison, busier node).
 for (const [km, d, z, f] of [[50, '1,269', '5,522', '4.35'], [80, '2,980', '15,622', '5.24'], [100, '4,579', '29,530', '6.45']]) {
   const v = at('0.18', km);
   eq(v.delay, d, `0.18 ${km} km delay count`); eq(v.zalm, z, `0.18 ${km} km ZALM count`); eq(v.ratio, f, `0.18 ${km} km ratio`);

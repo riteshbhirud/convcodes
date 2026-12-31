@@ -17,7 +17,9 @@
 <li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="addressing.html">Addressing cost</a></li>
 <li><a href="performance.html">Codes under noise</a></li>
+<li><a href="mixed-noise.html">Loss and Pauli noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
@@ -27,7 +29,7 @@
 <noscript><p class="noscript">The step-throughs need JavaScript.</p></noscript>
 
 <section class="stepper" id="nested-stepper" aria-labelledby="h-nested">
-<h2 id="h-nested">Nested code: 5 qubits of memory</h2>
+<h2 id="h-nested">Nested repetition code: 5 qubits of memory</h2>
 <p>A repetition code of 7 inside a repetition code of 57: 399 pairs per output and 398 checks. Inner checks act on two neighbouring photons of a block of 7; outer checks act on all 14 photons of two neighbouring blocks. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.99% per pair, closed form.)</span></p>
 <div class="st-controls">
 <button type="button" class="st-play" aria-pressed="false">Play</button>
@@ -55,7 +57,7 @@
 </section>
 
 <section class="stepper" id="stream-stepper" aria-labelledby="h-stream">
-<h2 id="h-stream">Stream: 9 qubits of memory</h2>
+<h2 id="h-stream">Diagram stream: 9 qubits of memory</h2>
 <p>A rate 1/3 stream whose outer checks reach one frame ahead, over inner blocks of 10 photons (each inner block: a two-photon Z Z check on each of five photon pairs, plus four checks across the five pairs, which form a [[5,1,2]] code on the pair logicals; the whole block is a [[10,1,3]] code): 30 pairs per output. Shown are two frames in the middle of the stream. <span class="conditions">(30% loss per photon as a code tolerance, loss only, perfect gates and measurements; failure 0.63% per pair, 95% interval 0.62% to 0.63%.)</span></p>
 <div class="st-controls">
 <button type="button" class="st-play" aria-pressed="false">Play</button>
@@ -82,9 +84,13 @@
 <p class="caption">What to look at: the two outer check qubits opened in each frame stay open for 55 and 56 arrivals, into the next frame, and wait between the photons they act on. The counter reaches 9 (1 photon, 4 inner and 4 outer check qubits) at 16 of the 30 arrivals of every frame, and the count repeats every frame.</p>
 </section>
 
+<h2>From these counts to memories per node</h2>
+<p>The step-throughs run one code in order, one photon at a time, with no timing: an operation takes no time and the next photon arrives only after the previous one is finished. Neither code is the one behind a main comparison: the comparison at 171 km with memory lifetimes of at most 10 s uses the 7-pair stream (7 pairs per output, peak 16), and the comparison with memories of at most 1 s uses other codes from our code search up to 156 km, the 8-pair stream at 157 km and from 159 to 167 km, and the three-level nested code (a repetition code of 2 inside [[5,1,3]] inside [[5,1,3]], 50 pairs per output) from 168 km. The comparisons count memories per node instead, the 99th percentile of memories in use at the busier node at the operating rate, with the gate, readout, loading and reset times of the hardware, arrivals at random times, and each output's kept qubit held until its correction is known. At 171 km that is 81 memories at Bob: 47 for the code itself and about 36 for kept qubits held until the erasure-only decoder's window of later frames has been measured; counted together in one simulation they share one 99th percentile of 81, not the 83 of adding the two. Multiplexing needs 8,331 at the same output rate.</p>
+<p>At 171 km processing is not one photon at a time. Heralded pairs come every 4.19 µs on average, and one photon takes about 12.5 µs from loading to readout (42.5 µs including the 30 µs reset), so about 3 photons are in process at once, or 10 including resets. The one-at-a-time picture holds only for arrival spacings longer than about 12.5 µs, about a third of this rate or less. Parallel copies of the code are a rough picture of this that overcounts, because the photons in process share the open check qubits of one stream; the simulated counts include this sharing. <span class="conditions">(The 7-pair stream on our fastest projected neutral-atom setting, with 16 operations at once: gate 0.13 µs, readout 10 µs, loading 1 µs, reset 30 µs, of which only the readout time is demonstrated (99.960% in 10 µs with <sup>87</sup>Rb atoms in a fiber cavity, Grinkemeyer et al. 2024, in an apparatus without Rydberg gates); the gate time is assumed (the parallel Rydberg gates of Evered et al. 2023 take about 0.26 µs); the loading and reset times and the 16 operations at once are also assumed; if the delay line loses at most 30% over the hold, conversion 0.18, Alice's loading 0.423, Bob's loading 1, perfect gates and readout. The point combines SiV conversion and loading values with neutral-atom operation times; no single platform has all of them.)</span></p>
+
 <h2>Lifetime and total storage</h2>
-<p>Compare how long the bars last. In the nested code an inner check qubit is held for 2 arrivals and an outer one for 14; in the stream the outer check qubits are held for 55 and 56 arrivals, but one output needs 30 pairs instead of 399. Over the 118 codes we compared, nested codes need the shortest memory lifetime of all code families, about one third of what streams need at 30% loss and 1%. What they use more of is total storage per output, summed over all qubits on one side: about 2.4 times that of streams at 30% loss and 1%.</p>
-<p class="conditions">Conditions: memory dephasing only (no relaxation), simulated directly with the decoder; 1% per pair with memory errors off, plus 0.1 point for memory errors; 118 codes compared, nested codes that keep one qubit; total storage compared at the 1% target only.</p>
+<p>Compare how long the bars last. In the nested repetition code an inner check qubit is held for 2 arrivals and an outer one for 14; in the diagram stream the outer check qubits are held for 55 and 56 arrivals, but one output needs 30 pairs instead of 399. Over the 118 codes we compared, nested codes need the shortest memory lifetime of all code families, about one third of what streams need at 30% loss and 1%. What they use more of is total storage per output, summed over all qubits on one side: about 2.4 times that of streams at 30% loss and 1%.</p>
+<p class="conditions">Conditions: memory dephasing only (no relaxation), simulated directly with the decoder; error at most 1% per pair with memory errors off and at most 1.1% with them on; 118 codes compared, nested codes that keep one qubit; total storage compared at the 1% target only.</p>
 </main>
 <script src="data/codes_nested.js"></script>
 <script src="data/codes_stream.js"></script>

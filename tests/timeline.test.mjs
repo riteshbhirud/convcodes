@@ -10,7 +10,7 @@ const require = createRequire(import.meta.url);
 const params = JSON.parse(readFileSync(path.join(here, '..', 'site', 'data', 'timeline_params.json'), 'utf8'));
 globalThis.window = { TIMELINE_PARAMS: params };
 const { TimelineModel: TM } = require(path.join(here, '..', 'site', 'js', 'timeline.js'));
-const CK = JSON.parse(readFileSync(path.join(here, '..', 'site', 'data', 'timeline_checkpoints.json'), 'utf8'));
+const CK = JSON.parse(readFileSync(path.join(here, '..', 'tests', 'fixtures', 'timeline_checkpoints.json'), 'utf8'));
 
 let n = 0, bad = 0;
 const fails = [];
@@ -18,7 +18,7 @@ const check = (ok, what) => { n++; if (!ok) { bad++; fails.push(what); } };
 const close = (a, b, tol) => Math.abs(a - b) <= tol;
 
 // 1. quoted holds at the rounding of the text: 1.711 ms at 171 km, 2.32 ms at 232 km
-for (const q of CK.sheets) {
+for (const q of CK.stated) {
   const nd = q.tau_ms.split('.')[1].length;
   const got = TM.holdMs(q.x_km).toFixed(nd);
   check(got === q.tau_ms, `quoted hold at ${q.x_km} km: text ${q.tau_ms}, page ${got}`);

@@ -18,7 +18,9 @@
 <li><a href="timeline.html" aria-current="page">Protocol timeline</a></li>
 <li><a href="storage.html">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="addressing.html">Addressing cost</a></li>
 <li><a href="performance.html">Codes under noise</a></li>
+<li><a href="mixed-noise.html">Loss and Pauli noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
@@ -43,7 +45,7 @@
 </ul>
 
 <div id="tlPanels" class="tl-panels"></div>
-<p class="caption">Move the distance and watch the green lines. In ZALM and in confirmation a memory waits for a message from the far node, so its hold grows with the distance. With one-way codes the wait moves into Bob's delay line and nothing comes back to Alice, which is why one-way codes can run without memory that grows with distance, as long as the loss of Bob's photons after the herald stays below half. This does not make their memories shorter lived: in fiber our one-way memories need a longer lifetime than those of multiplexing (about 2.5 s compared with about 0.08 s at 171 km, our best point within the source rate, if the delay line loses at most 30% over the hold, with conversion at 18% and Alice's loading at 0.423).</p>
+<p class="caption">Move the distance and watch the green lines. In ZALM and in confirmation a memory waits for a message from the far node, so its hold grows with the distance. With one-way codes the wait moves into Bob's delay line and nothing comes back to Alice, which is why one-way codes can run without memory that grows with distance, as long as the loss of Bob's photons after the herald stays below half. This does not make their memories shorter lived: in fiber our one-way memories need a longer lifetime than those of multiplexing (about 2.5 s compared with about 0.08 s at 171 km, the point with the largest ratio within the source rate, if the delay line loses at most 30% over the hold, with conversion at 18% and Alice's loading at 0.423). The 2.5 s is with the erasure-only decoder, where memory may add 1.1% minus the code's own error, 0.28 percentage point at 171 km; under a strict 0.1% it would be about 7.1 s. Our memory qubits are each held for microseconds, but with the erasure-only decoder one memory error makes about 15 outputs wrong; with the Pauli-aware decoder, which uses the check outcomes to find likely memory faults, the need falls to about 0.6 to 0.7 s (30% loss, memory dephasing only, perfect gates and readout). The 171 km point combines values from different platforms: the conversion to 737 nm and Alice's loading 0.423 are SiV values, while the gate, readout, loading and reset times are those of a projected neutral-atom setting; no single platform has all of them.</p>
 
 <div id="tlReadout" class="tl-readout" aria-live="polite"></div>
 <noscript><p class="noscript">The timeline needs JavaScript.</p></noscript>

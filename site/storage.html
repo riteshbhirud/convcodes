@@ -18,7 +18,9 @@
 <li><a href="timeline.html">Protocol timeline</a></li>
 <li><a href="storage.html" aria-current="page">Storage requirement</a></li>
 <li><a href="delay-line.html">Delay line and ZALM</a></li>
+<li><a href="addressing.html">Addressing cost</a></li>
 <li><a href="performance.html">Codes under noise</a></li>
+<li><a href="mixed-noise.html">Loss and Pauli noise</a></li>
 <li><a href="memory-wall.html">Memory wall</a></li>
 </ul></nav>
 </header>
@@ -63,6 +65,12 @@
 <div id="stDistance" class="chart" role="img" aria-label="Total loss over the hold as a function of distance at the chosen spacing and losses, with the points where the 10 times target was computed"></div>
 <p class="caption">The line steps up wherever the hold needs one more whole cell. The points are the largest total loss at which the delay line with confirmation needs 10 times fewer memories than ZALM at this spacing, shown only where we computed it and not joined. At 2.033 m it is reached from 65 to 100 km; at the other spacings it was computed at 75 and 100 km (reached at both, except 75 km at 30 m) and from 150 to 300 km; at 150 to 300 km it is not reached. At a nonzero joint loss the line holds assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</p>
 
+<h2>Six-nines mirrors at about 1.5 m</h2>
+<div class="statement">
+<p>Mirrors of six nines (1 ppm loss per reflection) at a spacing of about 1.52 m meet the 30% condition for the 1.71 ms hold at 171 km only as one cell with no joints, and then only at the edge: with 1% coupling and one 0.06 dB switch the loss is 30.0% when reflections are counted with the cell algebra (6,678 reflections per 46 µs at 2.033 m), just inside, and 30.3% when they are counted from the light path, just over (28.3% and 28.6% from the mirrors alone). With cells of about 6,678 reflections, as in the Shiina et al. design, joined with 1% loss per joint, 1 ppm mirrors need a spacing of about 4 m (3.98 m) at 171 km. For a 2 ms hold (200 km), one cell at 1.52 m loses about 32% from the mirrors alone and about 34% with coupling and switch, and needs a spacing of about 1.8 m.</p>
+<p>At 171 km, then, the delay line needs either about 250,000 reflections in one structure at 1.34 ppm or better, or joints of at most 0.87% with mirrors that lose nothing, or cells of at least about 31,000 reflections with 1% joints and 1 ppm mirrors. No value we have read is at 737 nm or at millisecond holds.</p>
+</div>
+
 <h2>Conditions</h2>
 <dl class="terms">
 <dt>30% over the hold</dt>
@@ -70,7 +78,7 @@
 <dt>One-way 50% line</dt>
 <dd>One-way codes are possible at all only if the loss of Bob's photons after the herald stays below half; with perfect loading at Bob that is less than half of the photons lost over the hold. At today's loading at Bob (SiV 0.423) no storage meets this line, not even a perfect delay line.</dd>
 <dt>10 times fewer memories than ZALM</dt>
-<dd>The delay line with confirmation needs 10 times fewer memories than ZALM at the busier node, both followed by their best two-way distillation, both within the source rate, with telecom to 737 nm conversion at 0.18 charged to both. Projected gate error 1.25e-3, memory dephasing time 2.1 s, SiV loading 0.423 at both nodes, 1% plus a 0.1-point allowance for memory decoherence in both architectures, 99th-percentile sizing, correction waits charged. The extra hold of whole cells is charged to Alice's memory, so the allowed total changes with the spacing. No 737 nm/telecom pair source has been demonstrated; our source rate is ZALM's assumed source rate.</dd>
+<dd>The delay line with confirmation needs 10 times fewer memories than ZALM at the busier node, both followed by their best two-way distillation, both within the source rate, with telecom to 737 nm conversion at 0.18 charged to both. Projected gate error 1.25e-3, memory dephasing time 2.1 s, SiV loading 0.423 at both nodes, error at most 1% with memory dephasing off and at most 1.1% with it on in both architectures, 99th-percentile sizing, correction waits charged. The extra hold of whole cells is charged to Alice's memory, so the allowed total changes with the spacing. No 737 nm/telecom pair source has been demonstrated; our source rate is ZALM's assumed source rate.</dd>
 <dt>Storage model</dt>
 <dd>The hold is the light time of the link, 2 × distance × 1.5 / c. A longer spacing keeps 6,678 reflections per cell, so each cell takes longer (46 µs × spacing / 2.033 m) and fewer whole cells cover the hold; above 2.033 m this assumes mirrors large enough for the larger spots. Every case adds 1% in/out coupling once (assumed) and a 0.06 dB output switch (Wang et al., measured at 1550 to 1570 nm). Every joint loss value, and every value at a nonzero joint loss, holds assuming each cell holds about 6,678 reflections, as in the Shiina et al. design; cells at other spacings may differ.</dd>
 <dt>Mirror losses as read</dt>
